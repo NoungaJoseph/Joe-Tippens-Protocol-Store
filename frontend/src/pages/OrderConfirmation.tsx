@@ -2,8 +2,15 @@ import React from 'react';
 import { useLocation, Link, Navigate } from 'react-router-dom';
 import { CheckCircle, Home, Clock } from 'lucide-react';
 import Button from '../components/Button';
+import useSEO from '../utils/useSEO';
 
 const OrderConfirmation: React.FC = () => {
+  useSEO({
+    title: 'Order Confirmation',
+    canonical: '/order-confirmation',
+    noIndex: true,
+  });
+
   const location = useLocation();
   const state = location.state as { orderId: string } | null;
 
@@ -18,7 +25,7 @@ const OrderConfirmation: React.FC = () => {
           <CheckCircle className="h-12 w-12 text-green-600" />
         </div>
         
-        <h2 className="text-3xl font-extrabold text-gray-900 mb-4">Thank You!</h2>
+        <h1 className="text-3xl font-extrabold text-gray-900 mb-4">Thank You!</h1>
         <p className="text-xl text-gray-800 font-medium mb-6">
             We have received your order.
         </p>

@@ -173,6 +173,7 @@ const FAQ: React.FC = () => {
           <div className="max-w-xl mx-auto relative">
             <input
               type="text"
+              aria-label="Search frequently asked questions"
               placeholder="Search for answers..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -230,6 +231,8 @@ const FAQ: React.FC = () => {
                   {section.items.map((item) => (
                     <div key={item.id} className="group">
                       <button
+                        type="button"
+                        aria-expanded={openItem === item.id}
                         onClick={() => toggleItem(item.id)}
                         className="w-full px-6 py-5 text-left flex justify-between items-start gap-4 hover:bg-gray-50/50 transition-colors focus:outline-none"
                       >

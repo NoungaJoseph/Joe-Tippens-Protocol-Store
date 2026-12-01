@@ -1,26 +1,16 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Mail, MapPin, Phone, Twitter } from 'lucide-react';
 import logo from '../assets/images/logo-v2.png';
 import { FORMSPREE_ENDPOINT } from '../config/formspree';
-import { MOCK_PRODUCTS } from '../constants';
-import { hasProductsForCatalogPath } from '../utils/catalogVisibility';
+const categoryLinks = [
+  { label: 'All categories', path: '/all-pills' },
+  { label: 'Anti cancer', path: '/all-pills?category=Anti%20Cancer' },
+  { label: 'Ivermectin', path: '/all-pills?category=Ivermectin' },
+  { label: "Men's health", path: '/all-pills?category=Erectile%20Dysfunction' },
+];
 
 const Footer: React.FC = () => {
-  const categoryLinks = useMemo(
-    () =>
-      [
-        { label: 'Anti cancer', path: '/all-pills?search=anti%20cancer' },
-        { label: 'Anti viral', path: '/all-pills?search=anti%20viral' },
-        { label: 'Ivermectin', path: '/all-pills?category=Ivermectin' },
-        { label: "Men's health", path: '/all-pills?category=Erectile%20Dysfunction' },
-        { label: 'Life saving drug', path: '/all-pills?search=life%20saving' },
-        { label: 'Women care', path: '/all-pills?search=women%20care' },
-        { label: 'Asthma', path: '/all-pills?search=asthma' },
-        { label: 'Respiratory care', path: '/all-pills?search=respiratory' }
-      ].filter((link) => hasProductsForCatalogPath(MOCK_PRODUCTS, link.path)),
-    []
-  );
 
   return (
     <footer className="border-t border-slate-200 bg-[#f7f7f7] pt-14 text-slate-900">

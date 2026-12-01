@@ -1,6 +1,13 @@
 import React from 'react';
+import useSEO from '../utils/useSEO';
 
 const PrivacyPolicy: React.FC = () => {
+    useSEO({
+        title: 'Privacy Policy',
+        description: 'Learn how PureProtocol collects, uses, and protects your personal information.',
+        canonical: '/privacy-policy',
+    });
+
     const containerStyle: React.CSSProperties = {
         maxWidth: '800px',
         margin: '0 auto',

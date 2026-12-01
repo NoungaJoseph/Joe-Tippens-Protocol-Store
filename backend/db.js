@@ -3,7 +3,7 @@ require('dotenv').config({ path: path.join(__dirname, '.env') });
 require('dotenv').config();
 const { createClient } = require('@supabase/supabase-js');
 
-const supabaseUrl = process.env.SUPABASE_URL || 'https://lfnevomqmjihrdshtwgd.supabase.co';
+const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey =
   process.env.SUPABASE_SECRET_KEY ||
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
@@ -22,6 +22,12 @@ if (supabaseUrl && supabaseKey) {
 
 // Automatically verify Supabase connection and schema health on startup
 async function initDb() {
+  if (process.env.NODE_ENV === 'production') {
+    if (!supabase) throw new Error('Database configuration missing');
+    const { error } = await supabase.from('users').select('id').limit(1);
+    if (error) throw new Error('Database readiness check failed');
+    return;
+  }
   if (!supabase) {
     console.warn('⚠️ SUPABASE_URL or SUPABASE_SECRET_KEY not found. Running server without active database connection.');
     return;

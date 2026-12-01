@@ -1,12 +1,27 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { MOCK_PRODUCTS } from '../constants';
-import ProductCard from '../components/ProductCard';
+import ProductShelf from '../components/ProductShelf';
+import StoreTicker from '../components/StoreTicker';
 import SocialShare from '../components/SocialShare';
 import TopTrendingSearch from '../components/TopTrendingSearch';
 import ProductShowcase from '../components/ProductShowcase';
 import FAQ from '../components/FAQ';
+import supportPhoto from '../assets/images/order-support.jpg';
+import packagingPhoto from '../assets/images/usa-medical-trio.webp';
+import shippingPhoto from '../assets/images/shipping-guide.jpg';
+import blogPhoto from '../assets/images/blog-bg.jpg';
+
+const listingGuide = [
+    { title: 'Check the brand or manufacturer', text: 'Compare the name in the listing with the name printed on the packaging.' },
+    { title: 'Compare strength and pack size', text: 'Check the strength and the amount in the pack separately. Similar-looking listings may have different options.' },
+    { title: 'Look for prescription requirements', text: 'Open the product details to check whether the listing is marked as requiring a prescription.' },
+];
+
+const resources = [
+    { title: 'Browse the blog', text: 'Find articles and updates from Pure Protocol.', image: blogPhoto, path: '/blog' },
+    { title: 'Shipping and delivery', text: 'Check the shipping policy before placing an order.', image: shippingPhoto, path: '/shipping-policy' },
+];
 import HeroBanner from '../components/HeroBanner';
 import premiumQualityImage from '../assets/DESIGN PHASE/premium quality.png';
 import securePaymentsImage from '../assets/DESIGN PHASE/secure payments.png';
@@ -16,13 +31,11 @@ import useSEO from '../utils/useSEO';
 
 const Home: React.FC = () => {
     useSEO({
-        title: 'PureProtocol | Joe Tippens Protocol Store & Alternative Therapeutics',
-        description: 'Official Joe Tippens Protocol & PureProtocol store. Buy high-purity Fenbendazole, Ivermectin, Vitamin B17 & oncology supplements with fast worldwide shipping.',
+        title: 'Pure Protocol | Product Catalog',
+        description: 'Browse the Pure Protocol catalog, compare product details, and find shipping, order tracking, and customer support information.',
         canonical: '/',
         keywords: 'Joe Tippens Protocol, Fenbendazole, Ivermectin, PureProtocol, Mebendazole, Cancer Adjunct Protocol, Vitamin B17, Online Pharmacy',
     });
-
-    const [currentNewArrival, setCurrentNewArrival] = useState(0);
 
     const featureHighlights = [
         {
@@ -63,304 +76,92 @@ const Home: React.FC = () => {
         ['iverjohn-3mg', 'iverjohn-6mg', 'covimectin-tablet-12mg', 'ivecop-standard-tablet', 'ozempic-025'].includes(product.id)
     );
 
-    useEffect(() => {
-        if (newArrivals.length === 0) return;
-
-        const interval = setInterval(() => {
-            setCurrentNewArrival((prev) => (prev + 1) % newArrivals.length);
-        }, 5000);
-
-        return () => clearInterval(interval);
-    }, [newArrivals.length]);
-
-    const currentArrival = newArrivals[currentNewArrival];
-
-    const handlePrevArrival = () => {
-        setCurrentNewArrival((prev) => (prev - 1 + newArrivals.length) % newArrivals.length);
-    };
-
-    const handleNextArrival = () => {
-        setCurrentNewArrival((prev) => (prev + 1) % newArrivals.length);
-    };
-
-    const getShortDescription = (description: string) => {
-        const normalized = description.replace(/\s+/g, ' ').trim();
-        return normalized.length > 185 ? `${normalized.slice(0, 182)}...` : normalized;
-    };
-
     return (
         <div className="flex flex-col bg-white fade-in">
             <HeroBanner />
+            <StoreTicker />
+            <TopTrendingSearch />
 
-            {currentArrival && (
-                <section className="relative overflow-hidden bg-[linear-gradient(180deg,_#fbfefc_0%,_#ffffff_100%)] pt-20 pb-14">
-                    <div className="absolute inset-0 opacity-60">
-                        <div className="absolute left-[-7rem] top-20 h-64 w-64 rounded-full bg-[#cfeedd] blur-3xl" />
-                        <div className="absolute right-[-3rem] top-8 h-72 w-72 rounded-full bg-[#ddf3e7] blur-3xl" />
-                        <div className="absolute bottom-0 left-1/3 h-44 w-44 rounded-full bg-[#dceef7] blur-3xl" />
-                    </div>
-
-                    <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <div className="mb-8 flex items-center justify-between gap-4">
-                            <div>
-                                <span className="inline-flex items-center rounded-full bg-[#dff6e8] px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-[#1f8a57]">
-                                    New Arrivals
-                                </span>
-                                <p className="mt-3 max-w-2xl text-sm text-gray-500">
-                                    Fresh products in rotation with bold details, pricing, and direct access to each item.
-                                </p>
-                            </div>
-
-                            <div className="hidden items-center gap-3 md:flex">
-                                <button
-                                    type="button"
-                                    onClick={handlePrevArrival}
-                                    className="flex h-12 w-12 items-center justify-center rounded-full border border-[#bfdccf] bg-white/90 text-[#1f6f52] transition hover:bg-[#1f8a57] hover:text-white"
-                                    aria-label="Previous arrival"
-                                >
-                                    <ChevronLeft size={20} />
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={handleNextArrival}
-                                    className="flex h-12 w-12 items-center justify-center rounded-full border border-[#bfdccf] bg-white/90 text-[#1f6f52] transition hover:bg-[#1f8a57] hover:text-white"
-                                    aria-label="Next arrival"
-                                >
-                                    <ChevronRight size={20} />
-                                </button>
-                            </div>
-                        </div>
-
-                        <div className="flex flex-col gap-12 lg:flex-row lg:items-center">
-                            <div
-                                key={currentArrival.id}
-                                className="p-2 md:p-4 lg:w-[58%]"
-                            >
-                                <div className="mb-6 flex flex-wrap items-center gap-3">
-                                    <span className="rounded-full bg-[#eef8f1] px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1f8a57]">
-                                        {currentArrival.category}
-                                    </span>
-                                    <span className="rounded-full bg-gray-900 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white">
-                                        {currentArrival.prescription ? 'Prescription product' : 'Ready to order'}
-                                    </span>
+            <ProductShelf title="New Arrivals" products={newArrivals} />
+            <section className="bg-[#f6f5ef]">
+                <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-16">
+                    <img src={packagingPhoto} alt="Product boxes and bottles with the brand, strength, and quantity printed on their labels" loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-white object-contain" />
+                    <div>
+                        <h2 className="font-serif text-3xl font-bold text-[#123c36] sm:text-4xl">How to read a product listing</h2>
+                        <dl className="mt-5 divide-y divide-[#d8ded5]">
+                            {listingGuide.map(({ title, text }) => (
+                                <div key={title} className="py-3">
+                                    <dt className="text-lg font-semibold text-[#123c36]">{title}</dt>
+                                    <dd className="mt-1 leading-7 text-slate-700">{text}</dd>
                                 </div>
-
-                                <h2 className="mb-5 max-w-3xl text-4xl font-black leading-[0.95] tracking-[-0.04em] text-gray-950 md:text-6xl lg:text-7xl">
-                                    {currentArrival.name}
-                                </h2>
-
-                                <p className="mb-8 max-w-2xl text-base leading-8 text-gray-600 md:text-lg">
-                                    {getShortDescription(currentArrival.description)}
-                                </p>
-
-                                <div className="mb-8 flex flex-wrap items-end gap-6">
-                                    <div>
-                                        <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-gray-400">Price</p>
-                                        <div className="flex items-end gap-3">
-                                            <span className="text-3xl font-black text-[#16663f] md:text-5xl">
-                                                ${currentArrival.price.toFixed(2)}
-                                            </span>
-                                            {currentArrival.oldPrice && (
-                                                <span className="pb-1 text-lg font-medium text-gray-400 line-through">
-                                                    ${currentArrival.oldPrice.toFixed(2)}
-                                                </span>
-                                            )}
-                                        </div>
-                                    </div>
-
-                                    <div className="flex items-center gap-2 px-1 py-2">
-                                        <Star size={18} className="fill-[#f5b301] text-[#f5b301]" />
-                                        <span className="text-sm font-bold text-gray-900">{currentArrival.rating.toFixed(1)}</span>
-                                        <span className="text-sm text-gray-500">from {currentArrival.reviews} reviews</span>
-                                    </div>
-                                </div>
-
-                                <div className="flex flex-col gap-4 sm:flex-row">
-                                    <Link
-                                        to={`/product/${currentArrival.id}`}
-                                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1f8a57] px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[#16663f]"
-                                    >
-                                        View Product
-                                        <ArrowRight size={16} />
-                                    </Link>
-                                    <Link
-                                        to="/all-pills"
-                                        className="inline-flex items-center justify-center rounded-xl border border-[#1f8a57] px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-[#1f8a57] transition hover:bg-[#eef8f1]"
-                                    >
-                                        Explore More
-                                    </Link>
-                                </div>
-
-                                <div className="mt-8 flex flex-wrap items-center gap-3 md:hidden">
-                                    <button
-                                        type="button"
-                                        onClick={handlePrevArrival}
-                                        className="flex h-11 w-11 items-center justify-center rounded-full border border-[#bfdccf] bg-white text-[#1f6f52] transition hover:bg-[#1f8a57] hover:text-white"
-                                        aria-label="Previous arrival"
-                                    >
-                                        <ChevronLeft size={18} />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={handleNextArrival}
-                                        className="flex h-11 w-11 items-center justify-center rounded-full border border-[#bfdccf] bg-white text-[#1f6f52] transition hover:bg-[#1f8a57] hover:text-white"
-                                        aria-label="Next arrival"
-                                    >
-                                        <ChevronRight size={18} />
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div className="relative lg:w-[42%]">
-                                <div className="absolute -left-4 top-8 hidden rounded-full border-2 border-[#7bc49b] bg-white px-5 py-4 text-center md:block z-10">
-                                    <p className="text-xs font-bold uppercase text-[#7bc49b]">Fast</p>
-                                    <p className="text-sm font-semibold text-gray-800">Arrival</p>
-                                </div>
-                                <div className="absolute -bottom-5 left-8 hidden rounded-full border-2 border-[#1f8a57] bg-white px-6 py-4 text-center lg:block z-10">
-                                    <p className="text-xs font-bold uppercase text-[#1f8a57]">Top Rated</p>
-                                    <p className="text-sm font-semibold text-gray-800">New Stock</p>
-                                </div>
-                                <div className="absolute -right-3 bottom-10 hidden rounded-full border-2 border-[#7bc49b] bg-white px-5 py-4 text-center xl:block z-10">
-                                    <p className="text-xs font-bold uppercase text-[#7bc49b]">
-                                        {currentNewArrival + 1}/{newArrivals.length}
-                                    </p>
-                                    <p className="text-sm font-semibold text-gray-800">Showing</p>
-                                </div>
-
-                                <div className="relative mx-auto max-w-xl">
-                                    <div className="relative overflow-hidden rounded-[2rem] bg-transparent p-2">
-                                        <div className="aspect-[4/4.2] overflow-hidden rounded-[1.5rem] bg-transparent">
-                                            <img
-                                                key={currentArrival.id}
-                                                src={currentArrival.image}
-                                                alt={currentArrival.name}
-                                                className="h-full w-full object-contain"
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                            {newArrivals.map((product, index) => (
-                                <button
-                                    key={product.id}
-                                    type="button"
-                                    onClick={() => setCurrentNewArrival(index)}
-                                    className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] transition ${
-                                        index === currentNewArrival
-                                            ? 'bg-[#1f8a57] text-white'
-                                            : 'bg-white/90 text-gray-500 hover:bg-white hover:text-[#1f8a57]'
-                                    }`}
-                                >
-                                    {product.name}
-                                </button>
                             ))}
-                        </div>
+                        </dl>
                     </div>
-                </section>
-            )}
+                </div>
+            </section>
 
-            <section className="py-12 bg-white">
+            <section className="border-y border-[#e3eae4] bg-[#f4f8f4] py-10">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {featureHighlights.map((feature) => (
-                            <div key={feature.title} className="bg-white p-2 flex flex-col items-center text-center">
+                            <div key={feature.title} className="flex flex-col items-center rounded-2xl border border-[#e3eae4] bg-white p-5 text-center">
                                 <img
                                     src={feature.image}
                                     alt={feature.alt}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="h-20 w-20 object-contain mb-4"
                                 />
                                 <h3 className="font-bold text-gray-900 mb-1">{feature.title}</h3>
-                                <p className="text-gray-500 text-xs lowercase leading-relaxed">{feature.description}</p>
+                                <p className="text-slate-600 text-sm leading-relaxed">{feature.description}</p>
                             </div>
                         ))}
                     </div>
                 </div>
             </section>
-
-            <TopTrendingSearch />
 
             <ProductShowcase />
 
-            <section className="py-12 bg-white">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-bold text-gray-900 font-serif">Most Loved Products</h2>
-                        <div className="w-16 h-1 bg-green-700 mx-auto mt-4"></div>
+            <ProductShelf title="Popular Collections" products={mostLoved} />
+            <ProductShelf title="Featured Products" products={featured} tinted />
+
+            <section className="bg-[#123c36] text-white">
+                <div className="mx-auto grid max-w-7xl lg:grid-cols-2">
+                    <div className="self-center px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+                        <h2 className="font-serif text-3xl font-bold sm:text-4xl">Need help with an order?</h2>
+                        <p className="mt-3 max-w-md leading-7 text-teal-50">Here’s what to check from checkout to delivery.</p>
+                        <ol className="mt-4 list-decimal space-y-2 pl-6 leading-7 text-teal-50">
+                            <li>Review your items and shipping address at checkout.</li>
+                            <li>Look for your shipment confirmation.</li>
+                            <li>Use your tracking details to follow the delivery.</li>
+                        </ol>
+                        <div className="mt-6 flex flex-wrap items-center gap-5">
+                            <Link to="/contact" className="rounded-xl bg-white px-5 py-3 font-semibold text-[#123c36]">Contact support</Link>
+                            <Link to="/track-order" className="font-semibold underline underline-offset-4">Track an order</Link>
+                            <Link to="/shipping-policy" className="font-semibold underline underline-offset-4">Shipping policy</Link>
+                        </div>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10 xl:gap-14">
-                        {mostLoved.map((product) => (
-                            <ProductCard key={product.id} product={product} />
-                        ))}
+                    <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[25rem]">
+                        <img src={supportPhoto} alt="" width="1200" height="1200" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#123c36] via-transparent to-transparent lg:bg-gradient-to-r" />
                     </div>
                 </div>
             </section>
 
-            <section className="py-12 bg-white">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-bold text-gray-900 font-serif">Our Featured Products</h2>
-                        <div className="w-16 h-1 bg-green-700 mx-auto mt-4"></div>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10 xl:gap-14">
-                        {featured.map((product) => (
-                            <ProductCard key={product.id} product={product} />
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            <section className="py-20 bg-gray-900 text-white relative overflow-hidden">
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=1600')] bg-cover bg-center opacity-10"></div>
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                        <div>
-                            <h2 className="text-3xl lg:text-4xl font-bold mb-6 font-serif">Committed To Build A Positive, Safe, Patient Focused Culture.</h2>
-                            <p className="text-gray-300 mb-6 leading-relaxed">
-                                In addition to offering exceptional care and treatment, the hospital is today regarded as a globally recognized institution.
-                                Our mission is to provide high-quality care in a courteous and kind manner. Being the top option for medical care is what we aim to be.
-                            </p>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                                <div className="flex items-center gap-3">
-                                    <span className="w-2 h-2 bg-green-600 rounded-full"></span>
-                                    <span>Fractions and Dislocations</span>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <span className="w-2 h-2 bg-green-600 rounded-full"></span>
-                                    <span>Desensitisation Injections</span>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <span className="w-2 h-2 bg-green-600 rounded-full"></span>
-                                    <span>Home Medicine Review</span>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <span className="w-2 h-2 bg-green-600 rounded-full"></span>
-                                    <span>Health Assessments</span>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <span className="w-2 h-2 bg-green-600 rounded-full"></span>
-                                    <span>High Quality Care</span>
-                                </div>
-                            </div>
-                            <Link to="/contact" className="bg-green-700 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-800 transition-colors inline-block">
-                                Contact Us
+            <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+                <h2 className="mb-6 font-serif text-3xl font-bold text-[#123c36] sm:text-4xl">Guides and resources</h2>
+                <div className="grid gap-8 sm:grid-cols-2">
+                    {resources.map(({ title, text, image, path }) => (
+                        <article key={path}>
+                            <Link to={path} className="group block">
+                                <img src={image} alt="" loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
+                                <h3 className="mt-4 text-xl font-semibold text-[#123c36] group-hover:underline">{title}</h3>
                             </Link>
-                        </div>
-                        <div className="hidden lg:block relative">
-                            <div className="border-4 border-gray-200 rounded-2xl p-2">
-                                <img
-                                    src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800"
-                                    alt="Doctor"
-                                    className="rounded-xl"
-                                />
-                            </div>
-                        </div>
-                    </div>
+                            <p className="mt-2 leading-7 text-slate-700">{text}</p>
+                        </article>
+                    ))}
                 </div>
             </section>
-
             <FAQ />
 
             <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">

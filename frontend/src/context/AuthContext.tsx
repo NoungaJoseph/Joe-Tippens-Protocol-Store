@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { API_URL } from '../config/api';
 
 export interface User {
   id: string;
@@ -21,10 +22,6 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Normalize API URL to always cleanly target the /api endpoint
-const rawApiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:4242').replace(/\/+$/, '');
-const API_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
-
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -35,6 +32,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (token) {
         try {
           const res = await fetch(`${API_URL}/auth/me`, {
+            signal: AbortSignal.timeout(8000),
             headers: {
               'x-auth-token': token
             }
@@ -49,12 +47,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
               savedProducts: userData.savedProducts || [],
               orders: userData.orders || []
             });
-          } else {
+          } else if (res.status === 401 || res.status === 403) {
             localStorage.removeItem('pureprotocol_token');
           }
         } catch (error) {
           console.error('Failed to load user', error);
-          localStorage.removeItem('pureprotocol_token');
         }
       }
       setLoading(false);
@@ -141,7 +138,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   return (
     <AuthContext.Provider value={{ user, login, register, logout, toggleSavedProduct, isAuthenticated: !!user, loading }}>
-      {!loading && children}
+      {children}
     </AuthContext.Provider>
   );
 };

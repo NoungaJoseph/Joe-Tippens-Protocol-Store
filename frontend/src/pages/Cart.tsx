@@ -4,8 +4,15 @@ import { Trash2, ArrowRight, Minus, Plus } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
 import { MOCK_PRODUCTS } from '../constants';
+import useSEO from '../utils/useSEO';
 
 const Cart: React.FC = () => {
+    useSEO({
+        title: 'Shopping Cart',
+        canonical: '/cart',
+        noIndex: true,
+    });
+
     const { items, removeFromCart, updateQuantity, cartTotal, itemCount, addToCart } = useCart();
     const navigate = useNavigate();
 
@@ -18,8 +25,8 @@ const Cart: React.FC = () => {
         return (
             <div className="bg-gray-50 min-h-screen pt-20 pb-12">
                 <div className="max-w-7xl mx-auto px-4 text-center py-24">
-                    <div className="text-6xl mb-4 animate-bounce">🛒</div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">Your cart is empty</h3>
+                    <div className="text-6xl mb-4 animate-bounce" aria-hidden="true">🛒</div>
+                    <h1 className="text-2xl font-bold text-gray-900 mb-2">Your cart is empty</h1>
                     <p className="text-gray-600 mb-6">Add some medications to get started</p>
                     <Link to="/all-pills" className="bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800 transition-colors inline-block">
                         Browse Medications
@@ -68,6 +75,8 @@ const Cart: React.FC = () => {
 
                                             <div className="flex items-center gap-3">
                                                 <button
+                                                    type="button"
+                                                    aria-label={`Decrease quantity of ${item.name}`}
                                                     onClick={() => updateQuantity(item.id, item.quantity - 1)}
                                                     className="w-8 h-8 bg-white border border-gray-200 rounded-full flex items-center justify-center hover:bg-gray-100 text-gray-600"
                                                 >
@@ -75,6 +84,8 @@ const Cart: React.FC = () => {
                                                 </button>
                                                 <span className="font-semibold text-gray-900 w-8 text-center">{item.quantity}</span>
                                                 <button
+                                                    type="button"
+                                                    aria-label={`Increase quantity of ${item.name}`}
                                                     onClick={() => updateQuantity(item.id, item.quantity + 1)}
                                                     className="w-8 h-8 bg-white border border-gray-200 rounded-full flex items-center justify-center hover:bg-gray-100 text-gray-600"
                                                 >
@@ -87,6 +98,8 @@ const Cart: React.FC = () => {
                                             </div>
 
                                             <button
+                                                type="button"
+                                                aria-label={`Remove ${item.name} from cart`}
                                                 onClick={() => removeFromCart(item.id)}
                                                 className="text-red-400 hover:text-red-600 p-2 transition-colors"
                                             >

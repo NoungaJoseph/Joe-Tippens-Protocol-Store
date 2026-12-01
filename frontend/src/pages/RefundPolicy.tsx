@@ -1,7 +1,14 @@
 import React from 'react';
 import { RefreshCcw, CheckCircle, XCircle } from 'lucide-react';
+import useSEO from '../utils/useSEO';
 
 const RefundPolicy: React.FC = () => {
+    useSEO({
+        title: 'Refund & Return Policy',
+        description: 'Review PureProtocol 30-day return eligibility, non-returnable items, and refund processing details.',
+        canonical: '/refund-policy',
+    });
+
     return (
         <div className="bg-white min-h-screen pt-24 pb-12">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

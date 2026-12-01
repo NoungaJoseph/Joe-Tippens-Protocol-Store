@@ -1,157 +1,101 @@
-import React from 'react';
-import { Shield, Truck, Globe, CreditCard, Activity, Clock, Award } from 'lucide-react';
-import aboutBg from '../assets/images/about-bg.jpg';
+import { ArrowRight, ClipboardList, MessageCircle, PackageSearch } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import packagingPhoto from '../assets/images/usa-medical-trio.webp';
+import deliveryPhoto from '../assets/images/shipping-guide.jpg';
 import useSEO from '../utils/useSEO';
 
-const About: React.FC = () => {
+const standards = [
+    { icon: ClipboardList, title: 'Product details you can compare', text: 'Use the product page to check the brand, pack options, price, and whether the listing is marked as requiring a prescription.' },
+    { icon: PackageSearch, title: 'Shipping information before you order', text: 'Read the shipping policy before checkout and use the tracking page when you need an update.' },
+    { icon: MessageCircle, title: 'A clear way to get help', text: 'Contact support if you have a question about a listing, an order, or the next step.' },
+];
+
+export default function About() {
     useSEO({
-        title: 'About Us | PureProtocol Online Pharmacy',
-        description: 'Learn about PureProtocol, our commitment to high-purity medical solutions, Joe Tippens Protocol guidance, and reliable worldwide shipping.',
+        title: 'About us | Pure Protocol',
+        description: 'Read the Pure Protocol story, from our roots in 1987 to how we organize product details, shipping information, and order support today.',
         canonical: '/about',
-        keywords: 'about PureProtocol, online pharmacy mission, pure fenbendazole source, quality assurance',
+        jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: 'About Pure Protocol',
+            url: 'https://pureprotocols.com/about',
+            about: { '@id': 'https://pureprotocols.com/#organization' },
+        },
     });
 
     return (
-        <div className="bg-white">
-            {/* Hero Section */}
-            <section className="relative h-80 flex items-center justify-center overflow-hidden">
-                <div className="absolute inset-0 bg-gray-900/60 z-10"></div>
-                <img
-                    src={aboutBg}
-                    alt="Medical Team"
-                    className="absolute inset-0 w-full h-full object-cover"
-                />
-                <div className="relative z-20 text-center text-white px-4">
-                    <h1 className="text-5xl font-bold">About Us</h1>
+        <div className="bg-white text-slate-700">
+            <section className="bg-[#edf5f1] text-[#123c36]">
+                <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
+                    <h1 className="font-serif text-4xl font-bold leading-tight sm:text-6xl">About Pure Protocol</h1>
+                    <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-700">
+                        Our story traces back to 1987. A concern for people’s health and well-being has guided what we’ve worked toward since then.
+                    </p>
+                    <Link to="/all-pills" className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#165c56] px-5 py-3 font-semibold text-white hover:bg-[#123c36]">
+                        Browse the catalog <ArrowRight size={18} aria-hidden="true" />
+                    </Link>
                 </div>
             </section>
 
-            {/* Main Content */}
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-
-                {/* Intro */}
-                <div className="mb-16 text-center">
-                    <p className="text-lg text-gray-600 leading-relaxed">
-                        <span className="font-bold text-rose-600">PureProtocol</span> is an online portal that sells a variety of pills, including prescription or FDA-approved medications, generic medications, and over-the-counter medications. We believe in offering home delivery as quickly as possible, and to that end, we have our own highly efficient delivery team. At our portal, we also assist you with placing orders, tracking packages, canceling orders, and receiving refunds, as well as providing information on discounts and availing offers with the assistance of our 24/7 customer support team. Our clientele is entirely based on our commitment to quality assurance and speedy delivery.
-                    </p>
+            <section aria-labelledby="our-story" className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
+                <div className="max-w-3xl">
+                    <h2 id="our-story" className="font-serif text-3xl font-bold text-[#123c36] sm:text-5xl">Our story</h2>
+                    <div className="mt-8 space-y-8 text-lg leading-8">
+                        <div>
+                            <h3 className="font-serif text-2xl font-bold text-[#123c36]">Where it began in 1987</h3>
+                            <p className="mt-3">We trace our beginnings to 1987 and a goal that still guides us today: to support people’s health and well-being. The question behind that goal was a practical one. How can we make it easier for people to find the information they need when they’re trying to make a decision for themselves or someone they care about?</p>
+                            <p className="mt-4">That question stayed with us as Pure Protocol took shape. It still informs how we think about the store, from what goes on a product page to how someone gets help after placing an order.</p>
+                        </div>
+                        <div className="border-t border-[#d8e5dc] pt-8">
+                            <h3 className="font-serif text-2xl font-bold text-[#123c36]">The problems that shaped the store</h3>
+                            <p className="mt-3">One challenge was making similar products easier to tell apart. Two packages may look alike while their strength, pack size, or purchase requirements differ. A name and a photo can only tell part of the story. People need enough detail to compare their options and know what to ask about before they order.</p>
+                            <p className="mt-4">Another challenge was making sure people knew where to turn after checkout. Questions about delivery or tracking can come up days later. We brought the shipping policy, order tracking, and support links into the same storefront so customers have a clear place to start.</p>
+                        </div>
+                        <div className="border-t border-[#d8e5dc] pt-8">
+                            <h3 className="font-serif text-2xl font-bold text-[#123c36]">How we carry that work forward</h3>
+                            <p className="mt-3">Today, Pure Protocol organizes products into categories and gives each listing room for the details that help people compare it with others. The homepage includes a short guide to reading product listings, and the contact page gives customers a way to ask about a particular item or order.</p>
+                            <p className="mt-4">We judge the storefront by how easily someone can answer three questions: What am I looking at? What should I check before ordering? Where can I get help? Those are the questions we want every part of Pure Protocol to answer clearly.</p>
+                        </div>
+                    </div>
                 </div>
+            </section>
 
-                {/* Sections Grid */}
-                <div className="grid grid-cols-1 gap-12">
-
-                    {/* Mission */}
-                    <section className="bg-rose-50 rounded-2xl p-8 border border-rose-100">
-                        <div className="flex items-center gap-4 mb-4">
-                            <div className="p-3 bg-rose-100 text-rose-600 rounded-full">
-                                <Activity size={24} />
-                            </div>
-                            <h2 className="text-2xl font-bold text-gray-900">Our Mission</h2>
-                        </div>
-                        <div className="space-y-4 text-gray-700">
-                            <p>Our goal is to help those in need by offering medications online.</p>
-                            <p>We are committed to giving you quicker access to medications through online ordering, and our delivery staff will deliver them to your home as soon as feasible.</p>
-                            <p>In order to satisfy you and deliver your medications on schedule, we are always working to improve our overall procedures.</p>
-                            <p>Our goal is to get the medications to you as soon as possible so that you won’t have to stop your treatment because they aren’t available.</p>
-                            <p>Our entire staff, including our online maintenance team, logistics and delivery team, and customer support team, is committed to creating a more efficient workflow so that you can receive your medications on schedule.</p>
-                        </div>
-                    </section>
-
-                    {/* Vision */}
-                    <section>
-                        <div className="flex items-center gap-4 mb-4">
-                            <div className="p-3 bg-blue-100 text-blue-600 rounded-full">
-                                <Globe size={24} />
-                            </div>
-                            <h2 className="text-2xl font-bold text-gray-900">Our Vision</h2>
-                        </div>
-                        <div className="space-y-4 text-gray-600 pl-4 border-l-4 border-blue-100">
-                            <p>In the upcoming years, we hope to supply medications to millions of clients worldwide.</p>
-                            <p>In order to shorten delivery times, we are also driven to make our courier, delivery, and logistics procedures as efficient as possible.</p>
-                            <p>In order to provide our clients with faster delivery, we are working to reduce waiting times at airports, terminals, and logistical facilities.</p>
-                            <p>In order to improve our web portal and make the procedure of obtaining pills easier and more seamless, we are also concentrating on technology.</p>
-                            <p>We are also concentrating on lowering the possibility of online data theft and offering a secure environment for our clients to conduct business online.</p>
-                        </div>
-                    </section>
-
-                    {/* Product Assurance */}
-                    <section>
-                        <div className="flex items-center gap-4 mb-4">
-                            <div className="p-3 bg-purple-100 text-purple-600 rounded-full">
-                                <Shield size={24} />
-                            </div>
-                            <h2 className="text-2xl font-bold text-gray-900">Our Product Assurance</h2>
-                        </div>
-                        <div className="space-y-4 text-gray-600 pl-4 border-l-4 border-purple-100">
-                            <p>We give you total confidence in our goods.</p>
-                            <p>We guarantee that our items, which are sold online through our portal, are safe to use.</p>
-                            <p>Every medication you see on our web is legitimate and authorized for use by the FDA or regional medicine approving bodies in the countries where they are used.</p>
-                            <p className="font-semibold text-gray-800">We promise that you will recover after using the medications.</p>
-                        </div>
-                    </section>
-
-                    {/* Administration */}
-                    <section className="bg-gray-50 rounded-2xl p-8">
-                        <div className="flex items-center gap-4 mb-4">
-                            <div className="p-3 bg-gray-200 text-gray-700 rounded-full">
-                                <Clock size={24} />
-                            </div>
-                            <h2 className="text-2xl font-bold text-gray-900">Administration adherence to standards</h2>
-                        </div>
-                        <div className="space-y-4 text-gray-700">
-                            <p>To make sure that the medications are constantly kept in the proper humidity and temperature range to remain effective, we have a team of medical professionals who inspect our inventory at our logistics bays.</p>
-                            <p>To make sure the medications are never past their expiration dates, our staff also performs routine inspections and safety-standard testing.</p>
-                            <p>Regarding the issue of where we get our medications, we have teamed up with pharmaceutical companies and a few of their authorized wholesalers and distributors.</p>
-                        </div>
-                    </section>
-
-                    {/* Pricing */}
-                    <section>
-                        <div className="flex items-center gap-4 mb-4">
-                            <div className="p-3 bg-yellow-100 text-yellow-600 rounded-full">
-                                <Award size={24} />
-                            </div>
-                            <h2 className="text-2xl font-bold text-gray-900">Our Pricing & Discounts</h2>
-                        </div>
-                        <div className="space-y-4 text-gray-600 pl-4 border-l-4 border-yellow-100">
-                            <p>We have no control over the pricing that you see on our platform. These are the regular prices or the prices that the manufacturer bases their maximum selling price on.</p>
-                            <p>However, we do provide you a discount on our portal, and this is exclusive to our portal and is decided by our management team.</p>
-                            <p>Depending on our inventory and order pricing, the savings you see on our portal may change periodically.</p>
-                            <p>Since offers are subject to change over time, we cannot promise you any. Customers are required to review the available discounts and select the one that best suits their needs.</p>
-                        </div>
-                    </section>
-
-                    {/* Payment Security */}
-                    <section>
-                        <div className="flex items-center gap-4 mb-4">
-                            <div className="p-3 bg-red-100 text-red-600 rounded-full">
-                                <CreditCard size={24} />
-                            </div>
-                            <h2 className="text-2xl font-bold text-gray-900">Payment Security Norms</h2>
-                        </div>
-                        <div className="space-y-4 text-gray-600 pl-4 border-l-4 border-red-100">
-                            <p>We don’t use any of the payment information you enter on our portal.</p>
-                            <p>We remove all of our payment information and private data from our servers as soon as the payment is completed and the transaction has been verified on our end. This way, even in the event of a server firewall system or security protocol breach, no one can access them.</p>
-                        </div>
-                    </section>
-
-                    {/* Logistics */}
-                    <section className="bg-rose-50 rounded-2xl p-8 border border-rose-100">
-                        <div className="flex items-center gap-4 mb-4">
-                            <div className="p-3 bg-rose-100 text-rose-600 rounded-full">
-                                <Truck size={24} />
-                            </div>
-                            <h2 className="text-2xl font-bold text-gray-900">Delivery & Logistics</h2>
-                        </div>
-                        <div className="space-y-4 text-gray-700">
-                            <p>When it comes to getting things to your door, our delivery and logistical management teams are setting the standard.</p>
-                            <p>We constantly strive to enhance our logistics processes to ensure faster turnaround times.</p>
-                        </div>
-                    </section>
+            <section className="bg-[#f6f5ef]">
+                <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:py-20">
+                    <img src={packagingPhoto} alt="Catalog products with manufacturer names and quantities printed on the packaging" width="1000" height="1000" loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-white object-contain" />
+                    <div>
+                        <h2 className="font-serif text-3xl font-bold text-[#123c36] sm:text-4xl">The brands in our catalog</h2>
+                        <p className="mt-5 text-lg leading-8">The catalog includes products labeled by brands such as USA Medical and 365 by Whole Foods Market. We show brand information on listings so customers can compare it with the product packaging.</p>
+                        <p className="mt-4 text-lg leading-8">If you have a question about the manufacturer or source of a specific item, contact us with the product name or listing link.</p>
+                    </div>
                 </div>
+            </section>
 
-            </div>
+            <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
+                <h2 className="font-serif text-3xl font-bold text-[#123c36] sm:text-4xl">What we focus on for U.S. customers</h2>
+                <ul className="mt-8 grid gap-8 md:grid-cols-3">
+                    {standards.map(({ icon: Icon, title, text }) => (
+                        <li key={title} className="border-t border-[#cdded4] pt-5">
+                            <Icon size={32} strokeWidth={1.5} aria-hidden="true" className="mb-4 text-[#165c56]" />
+                            <h3 className="text-xl font-semibold text-[#123c36]">{title}</h3>
+                            <p className="mt-2 leading-7">{text}</p>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            <section className="grid bg-[#edf5f1] lg:grid-cols-2">
+                <img src={deliveryPhoto} alt="Delivery worker with parcels beside a van" width="1200" height="800" loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover lg:aspect-auto lg:h-full" />
+                <div className="max-w-[40rem] self-center px-5 py-12 sm:px-8 lg:px-14">
+                    <h2 className="font-serif text-3xl font-bold text-[#123c36] sm:text-4xl">Questions about your order?</h2>
+                    <p className="mt-4 text-lg leading-8">Check the shipping policy for delivery information or contact support about a specific order.</p>
+                    <div className="mt-6 flex flex-wrap items-center gap-5">
+                        <Link to="/contact" className="rounded-lg bg-[#165c56] px-5 py-3 font-semibold text-white hover:bg-[#123c36]">Contact support</Link>
+                        <Link to="/shipping-policy" className="font-semibold text-[#165c56] underline underline-offset-4">Shipping policy</Link>
+                    </div>
+                </div>
+            </section>
         </div>
     );
-};
-
-export default About;
+}

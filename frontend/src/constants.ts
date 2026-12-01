@@ -647,24 +647,8 @@ export const MOCK_PRODUCTS: Product[] = [
   ...ANTI_FUNGAL_COLLECTION_PRODUCTS,
   ...ANTI_CANCER_COLLECTION_PRODUCTS
 ].map(product => {
-  if (!product.reviewsData || product.reviewsData.length === 0) {
-    const reviewCount = product.reviews || Math.floor(Math.random() * 5) + 4;
-    return {
-      ...product,
-      reviews: reviewCount,
-      reviewsData: generateReviews(product.id, reviewCount)
-    };
-  }
-  return product;
+  return { ...product, rating: 0, reviews: 0, reviewsData: [] };
 });
-
-export const NAV_LINKS = [
-  { label: 'Home', path: '/' },
-  { label: 'Shop', path: '/all-pills' },
-  { label: 'About Us', path: '/about' },
-  { label: 'Contact', path: '/contact' },
-  { label: 'Blog', path: '/blog' },
-];
 
 export const BLOG_POSTS = [
   {

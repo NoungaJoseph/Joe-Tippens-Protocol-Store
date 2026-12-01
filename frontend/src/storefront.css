@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.store-ticker-track {
+  animation: store-ticker-scroll 32s linear infinite;
+}
+
+@keyframes store-ticker-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-ticker .store-ticker-track { animation: none; width: 100%; }
+  .store-ticker-list { flex-wrap: wrap; min-width: 0; }
+  .store-ticker-copy { display: none; }
+}
+
+:focus-visible {
+  outline: 2px solid #16756a;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

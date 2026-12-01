@@ -2,8 +2,15 @@ import React, { useState } from 'react';
 import { Truck, Search, AlertCircle, CheckCircle, Package } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FORMSPREE_ENDPOINT } from '../config/formspree';
+import useSEO from '../utils/useSEO';
 
 const TrackOrder: React.FC = () => {
+    useSEO({
+        title: 'Track Your Order',
+        description: 'Enter your order ID and billing email to check the status of your PureProtocol order.',
+        canonical: '/track-order',
+    });
+
     const [orderId, setOrderId] = useState('');
     const [email, setEmail] = useState('');
     const [status, setStatus] = useState<'idle' | 'loading' | 'found' | 'error'>('idle');

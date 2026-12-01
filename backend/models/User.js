@@ -24,7 +24,7 @@ class User {
     const { data, error } = await supabase
       .from('users')
       .select('*')
-      .ilike('email', conditions.email.trim())
+      .eq('email', conditions.email.trim().toLowerCase())
       .maybeSingle();
 
     if (error) {

@@ -6,6 +6,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import SocialShare from '../components/SocialShare';
 import { FORMSPREE_ENDPOINT } from '../config/formspree';
+import { API_URL } from '../config/api';
 import useSEO from '../utils/useSEO';
 
 const ProductDetail: React.FC = () => {
@@ -27,6 +28,13 @@ const ProductDetail: React.FC = () => {
             ? product.image
             : `https://pureprotocols.com${product.image.startsWith('/') ? '' : '/'}${product.image}`
         : 'https://pureprotocols.com/logo-v2.png';
+
+    const verifiedReviews = product?.reviewsData || [];
+    const verifiedReviewCount = verifiedReviews.length;
+    const computedRatingValue =
+        verifiedReviewCount > 0
+            ? (verifiedReviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / verifiedReviewCount).toFixed(1)
+            : null;
 
     const productSchema = product ? {
         '@context': 'https://schema.org/',
@@ -96,11 +104,15 @@ const ProductDetail: React.FC = () => {
                 merchantReturnLink: 'https://pureprotocols.com/refund-policy'
             }
         },
-        aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: (product.rating || 4.9).toString(),
-            reviewCount: (product.reviews || 24).toString()
-        }
+        ...(computedRatingValue && verifiedReviewCount > 0
+            ? {
+                aggregateRating: {
+                    '@type': 'AggregateRating',
+                    ratingValue: computedRatingValue,
+                    reviewCount: String(verifiedReviewCount)
+                }
+            }
+            : {})
     } : undefined;
 
     useSEO({
@@ -111,6 +123,7 @@ const ProductDetail: React.FC = () => {
         canonical: product ? `/product/${product.id}` : undefined,
         image: productImage,
         keywords: product ? `${product.name}, ${product.category}, buy ${product.name}, Joe Tippens Protocol, PureProtocol` : undefined,
+        noIndex: !product,
         jsonLd: productSchema,
     });
 
@@ -119,7 +132,7 @@ const ProductDetail: React.FC = () => {
     const [selectedImage, setSelectedImage] = useState('');
 
     const [showNotification, setShowNotification] = useState(false);
-    const [activeTab, setActiveTab] = useState<'description' | 'additional' | 'reviews'>('reviews');
+    const [activeTab, setActiveTab] = useState<'description' | 'additional' | 'reviews'>('description');
     const [userRating, setUserRating] = useState(0);
     const [hoverRating, setHoverRating] = useState(0);
 
@@ -137,9 +150,6 @@ const ProductDetail: React.FC = () => {
 
     // Fullscreen Gallery
     const [isGalleryOpen, setIsGalleryOpen] = useState(false);
-
-    // Viewers simulation
-    const [viewers] = useState(Math.floor(Math.random() * 40) + 45);
 
     useEffect(() => {
         if (product) {
@@ -200,12 +210,16 @@ const ProductDetail: React.FC = () => {
     const handleDecrement = () => setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
 
     const handleAddToCart = () => {
-        // Construct variant name
+        // Construct variant name and unique cart ID so distinct variants don't collide
         let variantName = product.name;
-        const opts = Object.entries(selectedOptions).map(([key, val]: any) => `${val.text}`).join(', ');
+        const opts = Object.values(selectedOptions)
+            .map((val: any) => val?.text)
+            .filter(Boolean)
+            .join(', ');
         if (opts) variantName += ` (${opts})`;
+        const variantId = opts ? `${product.id}::${opts}` : product.id;
 
-        addToCart({ ...product, name: variantName, price: currentPrice }, quantity);
+        addToCart({ ...product, id: variantId, name: variantName, price: currentPrice }, quantity);
         setShowNotification(true);
         setTimeout(() => setShowNotification(false), 3000);
     };
@@ -230,23 +244,40 @@ const ProductDetail: React.FC = () => {
     const handleQuestionSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-            const response = await fetch(FORMSPREE_ENDPOINT, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json',
-                },
-                body: JSON.stringify({
-                    _subject: `Product Question: ${product.name}`,
-                    product_name: product.name,
-                    name: questionForm.name,
-                    email: questionForm.email,
-                    question: questionForm.question,
+            const [formspreeResult, backendResult] = await Promise.allSettled([
+                fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json',
+                    },
+                    body: JSON.stringify({
+                        _subject: `Product Question: ${product.name}`,
+                        product_name: product.name,
+                        name: questionForm.name,
+                        email: questionForm.email,
+                        question: questionForm.question,
+                    }),
                 }),
-            });
+                fetch(`${API_URL}/product-inquiry`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        productName: product.name,
+                        name: questionForm.name,
+                        email: questionForm.email,
+                        question: questionForm.question,
+                    }),
+                }),
+            ]);
 
-            if (!response.ok) {
-                throw new Error(`Formspree submission failed: ${response.status}`);
+            if (formspreeResult.status === 'rejected' || (formspreeResult.status === 'fulfilled' && !formspreeResult.value.ok)) {
+                console.warn('Formspree product inquiry warning:', formspreeResult);
+            }
+            if (backendResult.status === 'rejected' || (backendResult.status === 'fulfilled' && !backendResult.value.ok)) {
+                console.warn('Backend Resend product inquiry warning:', backendResult);
             }
         } catch (error) {
             console.error('Question submission error:', error);
@@ -260,7 +291,6 @@ const ProductDetail: React.FC = () => {
         setQuestionForm({ name: '', email: '', question: '' });
     };
 
-    const badgeClass = product.prescription ? 'bg-red-500' : 'bg-green-500';
     const badgeText = product.prescription ? 'Prescription Required' : 'Over-the-Counter';
 
     // Images array
@@ -275,49 +305,25 @@ const ProductDetail: React.FC = () => {
 
                 {/* Main Product Section */}
                 <div className="mb-12 border-b border-gray-200 pb-12">
-                    <div className="flex flex-col gap-12 lg:flex-row">
+                    <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
                         {/* Image Column */}
-                        <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden bg-white p-4 lg:p-8">
-                            {/* Main Image with Hover Zoom and 3D Rotation */}
-                            <div
-                                className="w-full max-w-md aspect-square mb-8 bg-white flex items-center justify-center overflow-hidden group perspective-1000"
-                                onMouseMove={(e) => {
-                                    const rect = e.currentTarget.getBoundingClientRect();
-                                    const x = e.clientX - rect.left;
-                                    const y = e.clientY - rect.top;
-
-                                    const centerX = rect.width / 2;
-                                    const centerY = rect.height / 2;
-
-                                    const rotateX = ((y - centerY) / centerY) * -15; // Max 15 degree tilt
-                                    const rotateY = ((x - centerX) / centerX) * 15;
-
-                                    const img = e.currentTarget.querySelector('img');
-                                    if (img) {
-                                        img.style.transform = `scale(1.15) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-                                    }
-                                }}
-                                onMouseLeave={(e) => {
-                                    const img = e.currentTarget.querySelector('img');
-                                    if (img) {
-                                        img.style.transform = `scale(1) rotateX(0deg) rotateY(0deg)`;
-                                    }
-                                }}
-                                style={{ transformStyle: 'preserve-3d' }}
+                        <div className="flex min-w-0 flex-col items-center bg-white">
+                            <button
+                                type="button"
+                                onClick={() => setIsGalleryOpen(true)}
+                                aria-label="Enlarge product image"
+                                className="group relative flex aspect-square w-full max-w-lg items-center justify-center bg-white p-4 sm:p-8"
                             >
                                 <img
                                     src={selectedImage || product.image}
                                     alt={product.name}
-                                    className="w-full h-full object-contain transition-transform duration-200 ease-out will-change-transform cursor-zoom-in"
-                                    onClick={() => setIsGalleryOpen(true)}
+                                    fetchPriority="high"
+                                    className="h-full w-full object-contain group-hover:scale-[1.03] transition-transform"
                                 />
-                                {/* Reflection Overlay */}
-                                <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/10 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
-                                {/* Zoom Hint */}
-                                <div className="absolute bottom-4 right-4 bg-black/50 backdrop-blur-md text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0 pointer-events-none">
-                                    <Eye size={16} />
-                                </div>
-                            </div>
+                                <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 bg-white px-3 py-2 text-sm font-semibold text-[#165c56]">
+                                    <Eye size={16} aria-hidden="true" /> Enlarge photo
+                                </span>
+                            </button>
 
                             {/* Gallery Thumbs */}
                             {allImages.length > 1 && (
@@ -326,39 +332,29 @@ const ProductDetail: React.FC = () => {
                                         <button
                                             key={idx}
                                             onClick={() => setSelectedImage(img)}
-                                            className={`w-20 h-20 flex-shrink-0 rounded-2xl border-2 transition-all duration-300 overflow-hidden shadow-sm ${selectedImage === img ? 'border-green-500 scale-105 shadow-green-100' : 'border-white hover:border-gray-200 hover:scale-105'}`}
+                                            type="button"
+                                            aria-label={`Show product photo ${idx + 1}`}
+                                            aria-pressed={(selectedImage || product.image) === img}
+                                            className={`h-16 w-16 shrink-0 border-b-2 p-1 ${(selectedImage || product.image) === img ? 'border-[#165c56]' : 'border-transparent hover:border-slate-300'}`}
                                         >
-                                            <img src={img} alt={`View ${idx}`} className="w-full h-full object-cover" />
+                                            <img src={img} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
                                         </button>
                                     ))}
                                 </div>
                             )}
 
-                            <div className="absolute top-4 left-4 z-10 lg:top-8 lg:left-8">
-                                <span className={`${badgeClass} text-white text-[10px] font-black px-4 py-2 rounded-full shadow-xl uppercase tracking-[0.2em]`}>
-                                    {badgeText}
-                                </span>
-                            </div>
                         </div>
 
                         {/* Details Column */}
-                        <div className="flex-1 py-2 lg:py-8">
-                            {/* Real-time Viewers */}
-                            <div className="flex items-center gap-2 text-red-500 font-semibold mb-4 animate-pulse bg-red-50 w-fit px-3 py-1 rounded-full text-sm">
-                                <Eye size={16} /> {viewers} People viewing this product right now!
-                            </div>
-
-                            <div className="flex items-center gap-2 mb-4">
+                        <div className="min-w-0 py-2 lg:py-5">
+                            <div className="mb-4 flex flex-wrap items-center gap-2">
                                 <span className="text-sm font-bold text-green-700 uppercase tracking-wider bg-green-50 px-2 py-1 rounded">
                                     {product.category}
                                 </span>
-                                <div className="flex text-yellow-400 text-sm">
-                                    {'⭐'.repeat(Math.floor(product.rating))}
-                                    <span className="text-gray-400 ml-1">({product.reviewsData?.length || product.reviews} reviews)</span>
-                                </div>
+                                <span className="text-sm font-semibold text-slate-700">{badgeText}</span>
                             </div>
 
-                            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">{product.name}</h1>
+                            <h1 className="mb-2 font-serif text-3xl font-bold leading-tight text-[#123c36] md:text-5xl">{product.name}</h1>
                             <p className="text-gray-500 font-medium mb-6 text-lg">{product.brand}</p>
 
                             <div className="flex items-baseline gap-4 mb-6">
@@ -372,16 +368,17 @@ const ProductDetail: React.FC = () => {
                                 )}
                             </div>
 
-                            <div className="prose prose-gray mb-8 text-gray-600 leading-relaxed whitespace-pre-wrap">
-                                <p>{product.description}</p>
-                            </div>
+                            <a href="#product-information" onClick={() => setActiveTab('description')} className="mb-6 inline-block text-sm font-semibold text-[#165c56] underline underline-offset-4">
+                                Read product description
+                            </a>
 
                             {/* Product Options (Dynamic) */}
                             {product.options && product.options.map((option, idx) => (
                                 <div key={idx} className="mb-6">
-                                    <label className="block text-sm font-bold text-gray-700 mb-2">{option.label}</label>
+                                    <label htmlFor={`option-${idx}`} className="block text-sm font-bold text-gray-700 mb-2">{option.label}</label>
                                     <div className="relative">
                                         <select
+                                            id={`option-${idx}`}
                                             value={selectedOptions[option.label] ? JSON.stringify(selectedOptions[option.label]) : ""}
                                             onChange={(e) => handleOptionChange(option.label, e.target.value)}
                                             className="w-full md:w-64 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 bg-white appearance-none cursor-pointer font-medium text-gray-700 shadow-sm"
@@ -399,14 +396,11 @@ const ProductDetail: React.FC = () => {
                                 </div>
                             ))}
 
-                            {/* Stock Status */}
-                            <div className="flex items-center gap-2 text-green-600 font-medium mb-8 bg-green-50 p-3 rounded-lg w-fit">
-                                <CheckCircle size={18} /> In Stock - Ready to Ship
-                            </div>
-
                             <div className="flex flex-col sm:flex-row gap-4 mb-8">
                                 <div className="flex items-center border border-gray-300 rounded-lg bg-white shadow-sm h-14 w-full sm:w-auto justify-between sm:justify-start">
                                     <button
+                                        type="button"
+                                        aria-label="Decrease quantity"
                                         onClick={handleDecrement}
                                         className="px-6 sm:px-4 h-full hover:bg-gray-50 text-gray-600 transition-colors rounded-l-lg border-r border-gray-200"
                                     >
@@ -414,6 +408,8 @@ const ProductDetail: React.FC = () => {
                                     </button>
                                     <div className="w-16 sm:w-16 text-center font-bold text-lg flex-1 sm:flex-none">{quantity}</div>
                                     <button
+                                        type="button"
+                                        aria-label="Increase quantity"
                                         onClick={handleIncrement}
                                         className="px-6 sm:px-4 h-full hover:bg-gray-50 text-gray-600 transition-colors rounded-r-lg border-l border-gray-200"
                                     >
@@ -423,13 +419,17 @@ const ProductDetail: React.FC = () => {
 
                                 <div className="flex gap-3 w-full sm:flex-1">
                                     <button
+                                        type="button"
                                         onClick={handleAddToCart}
-                                        className="flex-1 bg-green-700 text-white h-14 rounded-lg hover:bg-green-800 transition-all shadow-lg hover:shadow-green-200 flex items-center justify-center gap-2 font-bold text-lg w-full"
+                                        className="flex-1 bg-[#165c56] text-white h-14 rounded-lg hover:bg-[#123c36] transition-colors flex items-center justify-center gap-2 font-bold text-lg w-full"
                                     >
                                         <ShoppingCart size={22} /> Add to Cart
                                     </button>
                                     
                                     <button
+                                        type="button"
+                                        aria-label={isSaved ? 'Remove from saved products' : 'Save product'}
+                                        aria-pressed={!!isSaved}
                                         onClick={handleToggleSave}
                                         className={`w-14 h-14 shrink-0 flex items-center justify-center rounded-lg border-2 transition-colors ${isSaved ? 'border-pink-500 bg-pink-50 text-pink-600' : 'border-gray-200 bg-white text-gray-400 hover:border-pink-500 hover:text-pink-600'}`}
                                     >
@@ -471,7 +471,7 @@ const ProductDetail: React.FC = () => {
                 </div>
 
                 {/* Product Tabs Section */}
-                <div className="border-t border-gray-200">
+                <div id="product-information" className="scroll-mt-6 border-t border-gray-200">
                     {/* Tabs Header */}
                     <div className="flex overflow-x-auto whitespace-nowrap border-b border-gray-200 scrollbar-hide">
                         <button
@@ -493,20 +493,21 @@ const ProductDetail: React.FC = () => {
                             Additional information
                         </button>
                         <button
+                            type="button"
                             onClick={() => setActiveTab('reviews')}
                             className={`px-4 sm:px-8 py-3 sm:py-4 font-semibold text-sm sm:text-base transition-colors ${activeTab === 'reviews'
                                 ? 'border-b-2 border-green-700 text-green-700 bg-green-50/50'
                                 : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
                                 }`}
                         >
-                            Reviews ({product.reviewsData?.length || product.reviews})
+                            Reviews ({verifiedReviewCount})
                         </button>
                     </div>
 
                     {/* Tab Content */}
                     <div className="py-8 lg:py-12">
                         {activeTab === 'description' && (
-                            <div className="prose prose-gray max-w-none text-gray-600 whitespace-pre-wrap">
+                            <div className="max-w-3xl whitespace-pre-wrap text-base leading-8 text-slate-700">
                                 <h3 className="text-xl font-bold text-gray-900 mb-4">Product Description</h3>
                                 <p>{product.description}</p>
                             </div>
@@ -535,11 +536,12 @@ const ProductDetail: React.FC = () => {
                                 {/* Reviews List */}
                                 <div className="mb-12">
                                     <button
+                                        type="button"
                                         onClick={() => setShowReviews(!showReviews)}
                                         className="flex items-center gap-2 text-rose-700 font-bold hover:text-rose-800 transition-colors mb-6 text-lg"
                                     >
                                         {showReviews ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
-                                        Showing all {product.reviewsData?.length || product.reviews} reviews
+                                        Showing all {verifiedReviewCount} reviews
                                     </button>
 
                                     {showReviews && (
@@ -584,6 +586,7 @@ const ProductDetail: React.FC = () => {
                                                     <button
                                                         key={star}
                                                         type="button"
+                                                        aria-label={`Rate ${star} out of 5 stars`}
                                                         onClick={() => setUserRating(star)}
                                                         onMouseEnter={() => setHoverRating(star)}
                                                         onMouseLeave={() => setHoverRating(0)}

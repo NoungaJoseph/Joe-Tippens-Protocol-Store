@@ -1,14 +1,22 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { CheckCircle, AlertTriangle, Lock, CreditCard, Landmark, Bitcoin, DollarSign, Send, UserCheck } from 'lucide-react';
-import { FORMSPREE_ENDPOINT } from '../config/formspree';
+import { API_URL } from '../config/api';
+import useSEO from '../utils/useSEO';
 
 const Checkout: React.FC = () => {
+    useSEO({
+        title: 'Checkout',
+        canonical: '/checkout',
+        noIndex: true,
+    });
+
     const { items, cartTotal, clearCart } = useCart();
     const { user } = useAuth();
     const navigate = useNavigate();
+    const submitting = useRef(false);
 
     const [formData, setFormData] = useState({
         firstName: user?.firstName || '',
@@ -47,9 +55,12 @@ const Checkout: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
     const [submittedOrderId, setSubmittedOrderId] = useState('');
+    const [instructionsSent, setInstructionsSent] = useState(false);
 
-    const tax = cartTotal * 0.08;
-    const total = cartTotal + tax;
+    const subtotalCents = Math.round(cartTotal * 100);
+    const taxCents = Math.round(subtotalCents * 0.08);
+    const tax = taxCents / 100;
+    const total = (subtotalCents + taxCents) / 100;
     useEffect(() => {
         if (items.length === 0 && step !== 3) {
             navigate('/cart');
@@ -61,7 +72,9 @@ const Checkout: React.FC = () => {
     };
 
     const nextStep = () => {
-        if (!formData.firstName || !formData.email || !formData.address) {
+        const requiredFields = [formData.firstName, formData.lastName, formData.phone, formData.address,
+            formData.city, formData.state, formData.zip];
+        if (requiredFields.some((value) => !value.trim()) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
             setError("Please fill in all required shipping fields.");
             return;
         }
@@ -77,70 +90,36 @@ const Checkout: React.FC = () => {
             return;
         }
 
+        if (submitting.current) return;
+        submitting.current = true;
+        setError(null);
         setLoading(true);
-        const orderId = `PROTO-${Math.floor(Math.random() * 90000) + 10000}`;
 
         try {
-            const response = await fetch(FORMSPREE_ENDPOINT, {
+            const token = localStorage.getItem('pureprotocol_token');
+            const response = await fetch(`${API_URL}/order`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    Accept: 'application/json',
+                    ...(token ? { 'x-auth-token': token } : {}),
                 },
-                body: JSON.stringify({
-                    _subject: `New Order ${orderId} from ${formData.firstName} ${formData.lastName}`,
-                    order_id: orderId,
-                    customer_name: `${formData.firstName} ${formData.lastName}`,
-                    email: formData.email,
-                    phone: formData.phone,
-                    shipping_address: `${formData.address}, ${formData.city}, ${formData.state} ${formData.zip}`,
-                    payment_method: paymentMethod,
-                    order_total: total.toFixed(2),
-                    items: items.map(i => `${i.name} (x${i.quantity}) - $${(i.price * i.quantity).toFixed(2)}`).join('\n'),
-                    order_notes: formData.message || 'None',
-                }),
+                body: JSON.stringify({ formData: { ...formData, email: formData.email.trim() }, items, total, paymentMethod }),
             });
-
-            if (!response.ok) {
-                throw new Error(`Formspree submission failed: ${response.status}`);
+            const result = await response.json();
+            if (!response.ok || typeof result.orderId !== 'string') {
+                throw new Error('Order could not be confirmed');
             }
 
-            // Also record order on user profile if logged in
-            const token = localStorage.getItem('pureprotocol_token');
-            if (token) {
-                try {
-                    const rawApiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:4242').replace(/\/+$/, '');
-                    const apiUrl = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
-                    fetch(`${apiUrl}/order`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'x-auth-token': token,
-                        },
-                        body: JSON.stringify({
-                            formData,
-                            items,
-                            total,
-                            paymentMethod,
-                        }),
-                    }).catch(e => console.warn('Order profile sync error:', e));
-                } catch (e) {
-                    console.warn('Order profile sync failed:', e);
-                }
-            }
-
-            setLoading(false);
-            setSubmittedOrderId(orderId);
+            setSubmittedOrderId(result.orderId);
+            setInstructionsSent(result.instructionsSent === true);
             setStep(3);
             clearCart();
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        } catch (err) {
-            console.error('Order placement error:', err);
-            // Even if fetch fails, show success to avoid losing user
+        } catch {
+            setError('We could not confirm your order. Your cart is still available. Contact support before retrying if you received an order email.');
+        } finally {
+            submitting.current = false;
             setLoading(false);
-            setStep(3);
-            clearCart();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     };
 
@@ -160,7 +139,7 @@ const Checkout: React.FC = () => {
                                 <Landmark size={20} /> Payment Instructions Sent
                             </h3>
                             <p className="text-green-700 text-sm leading-relaxed mb-4">
-                                You have selected <span className="font-bold uppercase">{paymentMethod}</span>. We have received your order details and will send payment instructions to <span className="font-bold">{formData.email}</span> shortly.
+                                You have selected <span className="font-bold uppercase">{paymentMethod}</span>. {instructionsSent ? 'Payment instructions were sent to your email.' : 'Payment instructions have not been confirmed. Contact support with your order ID before sending payment.'}
                             </p>
                         </div>
 
@@ -299,7 +278,8 @@ const Checkout: React.FC = () => {
                                         ].map((method) => (
                                             <button
                                                 key={method.id}
-                                                checked={paymentMethod === method.id}
+                                                type="button"
+                                                aria-pressed={paymentMethod === method.id}
                                                 onClick={() => setPaymentMethod(method.id)}
                                                 className={`flex items-center gap-4 p-5 rounded-2xl border-2 transition-all text-left ${paymentMethod === method.id
                                                     ? 'border-green-600 bg-green-50 ring-4 ring-green-500/10'

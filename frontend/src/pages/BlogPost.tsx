@@ -5,6 +5,12 @@ import { BLOG_POSTS } from '../constants';
 import SocialShare from '../components/SocialShare';
 import useSEO from '../utils/useSEO';
 
+const toIsoDate = (dateStr?: string): string | undefined => {
+  if (!dateStr) return undefined;
+  const parsed = new Date(dateStr);
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString().split('T')[0];
+};
+
 const BlogPost: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const post = BLOG_POSTS.find(p => p.id === Number(id));
@@ -20,14 +26,15 @@ const BlogPost: React.FC = () => {
       : `https://pureprotocols.com${post.image.startsWith('/') ? '' : '/'}${post.image}`
     : 'https://pureprotocols.com/logo-v2.png';
 
+  const isoDate = toIsoDate(post?.date);
+
   const articleSchema = post ? {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
     image: [postImage],
-    datePublished: post.date,
-    dateModified: post.date,
+    ...(isoDate ? { datePublished: isoDate, dateModified: isoDate } : {}),
     author: {
       '@type': 'Person',
       name: post.author || 'PureProtocol Medical Team'
@@ -53,13 +60,14 @@ const BlogPost: React.FC = () => {
     image: postImage,
     type: 'article',
     keywords: post ? `${post.title}, ${post.category}, Joe Tippens Protocol, health article, alternative therapy` : undefined,
+    noIndex: !post,
     jsonLd: articleSchema,
   });
 
   if (!post) {
     return (
         <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-4">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Article Not Found</h2>
+            <h1 className="text-3xl font-bold text-gray-900 mb-4">Article Not Found</h1>
             <Link to="/blog" className="text-emerald-600 hover:underline flex items-center gap-2">
                 <ArrowLeft size={20} /> Back to Blog
             </Link>

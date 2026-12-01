@@ -1,7 +1,14 @@
 import React from 'react';
 import { Truck, Clock, MapPin, AlertTriangle } from 'lucide-react';
+import useSEO from '../utils/useSEO';
 
 const ShippingPolicy: React.FC = () => {
+    useSEO({
+        title: 'Shipping Policy',
+        description: 'Review PureProtocol shipping processing times, delivery estimates, and tracking information.',
+        canonical: '/shipping-policy',
+    });
+
     return (
         <div className="bg-white min-h-screen pt-24 pb-12">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -7,13 +7,15 @@ interface SEOProps {
   image?: string;
   type?: string;
   keywords?: string;
+  noIndex?: boolean;
   jsonLd?: Record<string, any> | Array<Record<string, any>>;
 }
 
 const DEFAULT_DESCRIPTION =
-  'Official Joe Tippens Protocol & PureProtocol store. Buy high-purity Fenbendazole, Ivermectin, Vitamin B17 & oncology supplements with fast worldwide shipping.';
+  'Browse the Pure Protocol catalog, compare product details, and find shipping, order tracking, and customer support information.';
 const DEFAULT_IMAGE = 'https://pureprotocols.com/logo-v2.png';
 const BASE_URL = 'https://pureprotocols.com';
+const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 const truncateDescription = (desc: string): string => {
   const cleaned = desc.replace(/\s+/g, ' ').trim();
@@ -23,6 +25,21 @@ const truncateDescription = (desc: string): string => {
   return (lastSpace > 30 ? sliced.slice(0, lastSpace) : sliced) + '...';
 };
 
+const normalizeCanonical = (canonical?: string): string => {
+  const raw = canonical
+    ? canonical.startsWith('http')
+      ? canonical
+      : `${BASE_URL}${canonical.startsWith('/') ? '' : '/'}${canonical}`
+    : `${BASE_URL}${window.location.pathname}`;
+
+  try {
+    const parsed = new URL(raw);
+    return `${parsed.origin}${parsed.pathname}`;
+  } catch {
+    return raw.split(/[?#]/)[0];
+  }
+};
+
 export const useSEO = ({
   title,
   description = DEFAULT_DESCRIPTION,
@@ -30,18 +47,19 @@ export const useSEO = ({
   image = DEFAULT_IMAGE,
   type = 'website',
   keywords,
+  noIndex = false,
   jsonLd,
 }: SEOProps) => {
   const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : '';
 
   useEffect(() => {
     // 1. Document Title
-    const formattedTitle = title.includes('PureProtocol')
+    const formattedTitle = /\bpure\s*protocol\b/i.test(title)
       ? title
       : `${title} | PureProtocol Store`;
     document.title = formattedTitle;
 
-    // Sanitize description length to strictly stay within Bing/Google limits (25-160 chars)
+    // Sanitize description length to stay within search engine snippet limits
     const sanitizedDescription = truncateDescription(description);
 
     // Helper to update or create meta tag
@@ -55,17 +73,19 @@ export const useSEO = ({
       element.setAttribute('content', content);
     };
 
-    // 2. Standard Meta Tags
+    // 2. Standard Meta Tags & Robots Directive
     setMetaTag('name', 'description', sanitizedDescription);
+    setMetaTag('name', 'robots', noIndex ? 'noindex, nofollow' : DEFAULT_ROBOTS);
     if (keywords) {
       setMetaTag('name', 'keywords', keywords);
+    } else {
+      const keywordsMeta = document.querySelector('meta[name="keywords"]');
+      if (keywordsMeta) {
+        keywordsMeta.remove();
+      }
     }
 
-    const fullCanonical = canonical
-      ? canonical.startsWith('http')
-        ? canonical
-        : `${BASE_URL}${canonical.startsWith('/') ? '' : '/'}${canonical}`
-      : `${BASE_URL}${window.location.pathname}`;
+    const fullCanonical = normalizeCanonical(canonical);
 
     // 3. Open Graph
     setMetaTag('property', 'og:title', formattedTitle);
@@ -74,11 +94,13 @@ export const useSEO = ({
     setMetaTag('property', 'og:image', image);
     setMetaTag('property', 'og:url', fullCanonical);
 
-    // 4. Twitter Card
-    setMetaTag('property', 'twitter:title', formattedTitle);
-    setMetaTag('property', 'twitter:description', sanitizedDescription);
-    setMetaTag('property', 'twitter:image', image);
-    setMetaTag('property', 'twitter:card', 'summary_large_image');
+    // 4. Twitter Card (standardized on name="twitter:*")
+    document.querySelectorAll('meta[property^="twitter:"]').forEach((el) => el.remove());
+    setMetaTag('name', 'twitter:title', formattedTitle);
+    setMetaTag('name', 'twitter:description', sanitizedDescription);
+    setMetaTag('name', 'twitter:image', image);
+    setMetaTag('name', 'twitter:card', 'summary_large_image');
+    setMetaTag('name', 'twitter:url', fullCanonical);
 
     // 5. Canonical Link
     let linkCanonical = document.querySelector('link[rel="canonical"]');
@@ -91,7 +113,7 @@ export const useSEO = ({
 
     // 6. Dynamic JSON-LD Structured Data
     const SCRIPT_ID = 'dynamic-json-ld';
-    let scriptTag = document.getElementById(SCRIPT_ID);
+    let scriptTag = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
     if (jsonLdString) {
       if (!scriptTag) {
         scriptTag = document.createElement('script');
@@ -110,8 +132,7 @@ export const useSEO = ({
         existingScript.remove();
       }
     };
-  }, [title, description, canonical, image, type, keywords, jsonLdString]);
+  }, [title, description, canonical, image, type, keywords, noIndex, jsonLdString]);
 };
 
 export default useSEO;
-

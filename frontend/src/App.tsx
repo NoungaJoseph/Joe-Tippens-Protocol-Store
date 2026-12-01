@@ -1,9 +1,11 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Link, Routes, Route } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider } from './context/AuthContext';
 import Layout from './components/Layout';
 import ScrollToTop from './components/ScrollToTop';
+import ErrorBoundary from './components/ErrorBoundary';
+import useSEO from './utils/useSEO';
 
 // Lazy load pages for performance optimization
 const Home = lazy(() => import('./pages/Home'));
@@ -30,10 +32,31 @@ import ProtectedRoute from './components/ProtectedRoute';
 
 // Simple Loading Fallback
 const PageLoader = () => (
-  <div className="flex min-h-[60vh] items-center justify-center">
-    <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#2b7f79] border-t-transparent shadow-sm"></div>
+  <div role="status" className="mx-auto min-h-[50vh] max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <span className="sr-only">Loading page</span>
+    <div aria-hidden="true" className="h-8 w-48 rounded-lg bg-slate-200" />
+    <div aria-hidden="true" className="mt-6 h-52 rounded-2xl bg-[#edf5f1]" />
   </div>
 );
+
+const NotFound: React.FC = () => {
+  useSEO({
+    title: 'Page Not Found',
+    description: 'The requested page could not be found on PureProtocol Store.',
+    noIndex: true,
+  });
+
+  return (
+    <section className="mx-auto max-w-3xl px-4 py-20 text-center">
+      <h1 className="font-serif text-4xl font-bold text-[#123c36]">Page not found</h1>
+      <p className="mt-4 text-slate-700">The address may have changed. You can return home or browse the catalog.</p>
+      <div className="mt-6 flex flex-wrap justify-center gap-5 font-semibold text-[#165c56]">
+        <Link to="/" className="underline">Home</Link>
+        <Link to="/all-pills" className="underline">Browse products</Link>
+      </div>
+    </section>
+  );
+};
 
 const App: React.FC = () => {
   return (
@@ -42,6 +65,7 @@ const App: React.FC = () => {
         <Router>
         <ScrollToTop />
         <Layout>
+          <ErrorBoundary>
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<Home />} />
@@ -72,8 +96,10 @@ const App: React.FC = () => {
               <Route path="/payment-status" element={<PaymentStatus />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          </ErrorBoundary>
         </Layout>
       </Router>
     </CartProvider>

@@ -3,8 +3,15 @@ import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { Package, Heart, User as UserIcon, LogOut } from 'lucide-react';
 import { MOCK_PRODUCTS } from '../constants';
+import useSEO from '../utils/useSEO';
 
 const AccountDashboard: React.FC = () => {
+  useSEO({
+    title: 'My Account',
+    canonical: '/account',
+    noIndex: true,
+  });
+
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'orders' | 'saved'>('saved');
@@ -31,7 +38,7 @@ const AccountDashboard: React.FC = () => {
         <div className="bg-white rounded-xl shadow-sm p-5 sm:p-6 mb-6 border border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4 w-full sm:w-auto">
             <div className="w-14 h-14 shrink-0 bg-green-100 text-green-700 rounded-full flex items-center justify-center text-xl font-bold">
-              {user.firstName[0]}{user.lastName[0]}
+              {(user.firstName?.[0] || '').toUpperCase()}{(user.lastName?.[0] || '').toUpperCase()}
             </div>
             <div className="min-w-0 flex-1">
               <h1 className="text-xl sm:text-2xl font-bold text-gray-900 truncate">

@@ -16,20 +16,19 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 import Toast from '../components/Toast';
 
 export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [items, setItems] = useState<CartItem[]>([]);
-  const [notification, setNotification] = useState<{ message: string; isVisible: boolean }>({ message: '', isVisible: false });
-
-  // Load cart from local storage on mount
-  useEffect(() => {
+  const [items, setItems] = useState<CartItem[]>(() => {
+    if (typeof window === 'undefined') return [];
     const savedCart = localStorage.getItem('fastpharm_cart');
-    if (savedCart) {
-      try {
-        setItems(JSON.parse(savedCart));
-      } catch (e) {
-        console.error("Failed to parse cart", e);
-      }
+    if (!savedCart) return [];
+    try {
+      const parsed = JSON.parse(savedCart);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      console.error("Failed to parse cart", e);
+      return [];
     }
-  }, []);
+  });
+  const [notification, setNotification] = useState<{ message: string; isVisible: boolean }>({ message: '', isVisible: false });
 
   // Save cart to local storage on change
   useEffect(() => {
