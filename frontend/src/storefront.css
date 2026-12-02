@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+.share-band { background: linear-gradient(115deg, #123c36, #165c56); }
+.share-band-actions a, .share-band-actions button { border: 0 !important; border-radius: .75rem; background: rgba(255,255,255,.13) !important; color: white !important; box-shadow: none !important; }
+.share-band-actions a:hover, .share-band-actions button:hover { background: rgba(255,255,255,.24) !important; }
+
 .filter-group { padding: 0 0 1.5rem; margin-bottom: 1.5rem; }
 .filter-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; color: #123c36; font-size: .93rem; font-weight: 800; }
 .filter-heading span { color: #16756a; font-size: .75rem; font-weight: 700; white-space: nowrap; }

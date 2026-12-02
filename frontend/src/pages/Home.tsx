@@ -158,28 +158,20 @@ const Home: React.FC = () => {
             </section>
             <FAQ />
 
-            <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">
-                <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-emerald-100 bg-[linear-gradient(135deg,_#f7fff9_0%,_#ffffff_44%,_#eef7ff_100%)] p-8 shadow-[0_24px_80px_rgba(15,23,42,0.06)] md:p-12">
-                    <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
-                        <div className="text-center lg:text-left">
-                            <span className="inline-flex rounded-full bg-emerald-100 px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-emerald-700">
-                                Share PureProtocol
-                            </span>
-                            <h2 className="mt-5 text-3xl font-black tracking-[-0.04em] text-slate-900 md:text-5xl">
-                                Help more people discover trusted wellness products.
-                            </h2>
-                            <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">
-                                Share the store directly to social platforms or copy the link and send it anywhere. Every action below uses a real share destination.
-                            </p>
-                        </div>
-
-                        <div className="flex justify-center lg:justify-end">
-                            <SocialShare
-                                url={window.location.origin}
-                                title="PureProtocol - Professional Health Solutions"
-                                className="max-w-xl"
-                            />
-                        </div>
+            <section className="share-band" aria-labelledby="share-heading">
+                <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:px-8 lg:py-24">
+                    <div>
+                        <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#b7dccb]">Share the store</span>
+                        <h2 id="share-heading" className="mt-4 max-w-2xl font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">
+                            Found something useful? Pass it along.
+                        </h2>
+                        <p className="mt-5 max-w-xl text-base leading-7 text-[#d8eee5] sm:text-lg">
+                            Send a link to the catalog to someone who might find it helpful.
+                        </p>
+                    </div>
+                    <div className="lg:max-w-sm">
+                        <p className="mb-4 text-center text-sm font-semibold text-[#d8eee5] lg:text-left">Choose how to share</p>
+                        <SocialShare url={window.location.origin} title="Explore PureProtocol Store" className="share-band-actions lg:justify-start" />
                     </div>
                 </div>
             </section>

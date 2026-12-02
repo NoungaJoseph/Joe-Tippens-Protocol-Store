@@ -4,7 +4,6 @@ import Header from './Header';
 import Footer from './Footer';
 import TopBar from './TopBar';
 import ScrollReveal from './ScrollReveal';
-import CustomerHelper from './CustomerHelper';
 
 interface LayoutProps {
   children: ReactNode;
@@ -40,7 +39,6 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         {children}
       </main>
       <Footer />
-      <CustomerHelper />
     </div>
   );
 };
