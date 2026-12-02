@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { CheckCircle, AlertTriangle, Lock, CreditCard, Landmark, Bitcoin, DollarSign, Send, UserCheck } from 'lucide-react';
-import { API_URL } from '../config/api';
+import { FORMSPREE_ENDPOINT } from '../config/formspree';
 import useSEO from '../utils/useSEO';
 
 const Checkout: React.FC = () => {
@@ -55,7 +55,6 @@ const Checkout: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
     const [submittedOrderId, setSubmittedOrderId] = useState('');
-    const [instructionsSent, setInstructionsSent] = useState(false);
 
     const subtotalCents = Math.round(cartTotal * 100);
     const taxCents = Math.round(subtotalCents * 0.08);
@@ -96,27 +95,36 @@ const Checkout: React.FC = () => {
         setLoading(true);
 
         try {
-            const token = localStorage.getItem('pureprotocol_token');
-            const response = await fetch(`${API_URL}/order`, {
+            const orderId = `PROTO-${crypto.randomUUID().toUpperCase()}`;
+            const response = await fetch(FORMSPREE_ENDPOINT, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    ...(token ? { 'x-auth-token': token } : {}),
+                    Accept: 'application/json',
                 },
-                body: JSON.stringify({ formData: { ...formData, email: formData.email.trim() }, items, total, paymentMethod }),
+                body: JSON.stringify({
+                    _subject: `New Order ${orderId}`,
+                    order_id: orderId,
+                    customer_name: `${formData.firstName} ${formData.lastName}`,
+                    email: formData.email.trim(),
+                    phone: formData.phone,
+                    shipping_address: `${formData.address}, ${formData.city}, ${formData.state} ${formData.zip}`,
+                    payment_method: paymentMethod,
+                    order_total: total.toFixed(2),
+                    items: items.map((item) => `${item.name} (x${item.quantity}) - $${(item.price * item.quantity).toFixed(2)}`).join('\n'),
+                    order_notes: formData.message || 'None',
+                }),
             });
-            const result = await response.json();
-            if (!response.ok || typeof result.orderId !== 'string') {
-                throw new Error('Order could not be confirmed');
+            if (!response.ok) {
+                throw new Error('Order email could not be submitted');
             }
 
-            setSubmittedOrderId(result.orderId);
-            setInstructionsSent(result.instructionsSent === true);
+            setSubmittedOrderId(orderId);
             setStep(3);
             clearCart();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         } catch {
-            setError('We could not confirm your order. Your cart is still available. Contact support before retrying if you received an order email.');
+            setError('We could not confirm that your order details were submitted. Your cart is still available. Contact support if you need help.');
         } finally {
             submitting.current = false;
             setLoading(false);
@@ -139,7 +147,7 @@ const Checkout: React.FC = () => {
                                 <Landmark size={20} /> Payment Instructions Sent
                             </h3>
                             <p className="text-green-700 text-sm leading-relaxed mb-4">
-                                You have selected <span className="font-bold uppercase">{paymentMethod}</span>. {instructionsSent ? 'Payment instructions were sent to your email.' : 'Payment instructions have not been confirmed. Contact support with your order ID before sending payment.'}
+                                You selected <span className="font-bold uppercase">{paymentMethod}</span>. We’ll follow up by email at <span className="font-bold">{formData.email}</span>.
                             </p>
                         </div>
 

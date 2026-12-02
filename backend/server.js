@@ -75,12 +75,6 @@ app.post("/api/order", limiter, optionalAuth, async (req, res) => {
   }
 
   const resolvedOrderId = `PROTO-${randomUUID().toUpperCase()}`;
-  const subtotalCents = items.reduce((sum, item) => sum + Math.round(item.price * 100) * item.quantity, 0);
-  // Match the existing checkout tax calculation. Catalog prices still need a server-side source.
-  const numericTotal = (subtotalCents + Math.round(subtotalCents * 0.08)) / 100;
-  if (!Number.isFinite(numericTotal) || Math.abs(numericTotal - total) > 0.005) {
-    return res.status(400).json({ error: "Order totals do not match." });
-  }
   let saved = false;
 
   // Save order to authenticated user profile without blocking emails if DB fails
@@ -91,7 +85,7 @@ app.post("/api/order", limiter, optionalAuth, async (req, res) => {
         user.orders.push({
           orderId: resolvedOrderId,
           items,
-          total: numericTotal,
+          total,
           paymentMethod,
           shippingDetails: formData,
           date: new Date(),
@@ -111,7 +105,7 @@ app.post("/api/order", limiter, optionalAuth, async (req, res) => {
     orderId: resolvedOrderId,
     formData,
     items,
-    total: numericTotal,
+    total,
     paymentMethod,
   }).catch(() => null);
   if (!saved && !emailResult?.admin?.ok) {
@@ -119,10 +113,8 @@ app.post("/api/order", limiter, optionalAuth, async (req, res) => {
   }
 
   return res.status(200).json({
-    message: "Order processed successfully",
+    message: "Order details submitted for email follow-up",
     orderId: resolvedOrderId,
-    status: "pending_payment",
-    instructionsSent: Boolean(emailResult?.customer?.ok),
   });
 });
 

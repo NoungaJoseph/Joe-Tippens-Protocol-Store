@@ -109,8 +109,8 @@ test('local API authentication, CORS and manual order intake', async (t) => {
     assert.equal((await request('/api/order', order, expired)).status, 401);
     assert.equal(sent, 0);
   });
-  await t.test('order validation, notification failure and pending status', async () => {
-    assert.equal((await request('/api/order', { ...order, total: 1 })).status, 400);
+  await t.test('order email intake validation and notification failure', async () => {
+    assert.equal((await request('/api/order', { ...order, total: -1 })).status, 400);
     assert.equal(sent, 0);
     mailWorks = false;
     assert.equal((await request('/api/order', order)).status, 503);
@@ -120,8 +120,7 @@ test('local API authentication, CORS and manual order intake', async (t) => {
     const response = await request('/api/order', order, token);
     assert.equal(response.status, 200);
     const result = await response.json();
-    assert.equal(result.status, 'pending_payment');
-    assert.equal(result.instructionsSent, false);
+    assert.equal(result.message, 'Order details submitted for email follow-up');
     assert.match(result.orderId, /^PROTO-/);
     mailWorks = true;
     assert.equal((await request('/api/order', order)).status, 200);
