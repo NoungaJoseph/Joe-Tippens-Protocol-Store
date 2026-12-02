@@ -57,15 +57,16 @@ const TrackOrder: React.FC = () => {
     };
 
     return (
-        <div className="bg-gray-50 min-h-screen pt-24 pb-16">
+        <div className="premium-page min-h-screen pt-16 pb-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
                 <div className="max-w-2xl mx-auto text-center mb-12">
-                    <h1 className="text-4xl font-bold text-gray-900 mb-4 font-serif">Track Your Order</h1>
+                    <span className="premium-kicker">ORDER SUPPORT</span>
+                    <h1 className="text-4xl sm:text-5xl font-bold text-[#123c36] mb-4 mt-4 font-serif">Track your order</h1>
                     <p className="text-gray-600 text-lg">Enter your order ID and email address to check the status of your shipment.</p>
                 </div>
 
-                <div className="max-w-xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div className="premium-card max-w-xl mx-auto bg-white overflow-hidden">
                     <div className="p-8">
                         <form onSubmit={handleTrack} className="space-y-6">
                             <div>
@@ -76,7 +77,7 @@ const TrackOrder: React.FC = () => {
                                         placeholder="e.g. PURE-XXXXXXXX"
                                         value={orderId}
                                         onChange={(e) => setOrderId(e.target.value)}
-                                        className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 uppercase"
+                                        className="premium-input w-full pl-10 pr-4 py-3 uppercase"
                                         required
                                     />
                                     <Package className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
@@ -91,7 +92,7 @@ const TrackOrder: React.FC = () => {
                                         placeholder="e.g. name@example.com"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
-                                        className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500"
+                                        className="premium-input w-full pl-10 pr-4 py-3"
                                         required
                                     />
                                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
@@ -101,7 +102,7 @@ const TrackOrder: React.FC = () => {
                             <button
                                 type="submit"
                                 disabled={status === 'loading'}
-                                className="w-full bg-cyan-600 text-white py-4 rounded-lg font-bold hover:bg-cyan-700 transition-all shadow-lg hover:shadow-cyan-200 flex justify-center items-center gap-2"
+                                className="premium-button w-full py-4 flex justify-center items-center gap-2"
                             >
                                 {status === 'loading' ? (
                                     <>Processing...</>
@@ -175,7 +176,7 @@ const TrackOrder: React.FC = () => {
 
                 <div className="text-center mt-12">
                     <p className="text-gray-500">
-                        Having trouble? <Link to="/contact" className="text-cyan-600 hover:underline">Contact Support</Link>
+                        Having trouble? <Link to="/contact" className="text-[#165c56] font-semibold hover:underline">Contact Support</Link>
                     </p>
                 </div>
             </div>

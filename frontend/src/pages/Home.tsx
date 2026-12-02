@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MOCK_PRODUCTS } from '../constants';
 import ProductShelf from '../components/ProductShelf';
+import CollectionCarousel from '../components/CollectionCarousel';
+import FeaturedCarousel from '../components/FeaturedCarousel';
 import StoreTicker from '../components/StoreTicker';
 import SocialShare from '../components/SocialShare';
 import TopTrendingSearch from '../components/TopTrendingSearch';
@@ -40,33 +42,29 @@ const Home: React.FC = () => {
     const featureHighlights = [
         {
             title: 'Premium Quality',
-            description: 'Verified and high-efficacy pharmaceutical supplements.',
+            description: 'Review product details and compare options with confidence.',
             image: premiumQualityImage,
             alt: 'Premium quality',
         },
         {
             title: 'Secure Payments',
-            description: 'Encrypted transactions via secure payment gateways.',
+            description: 'Checkout through the available secure payment options.',
             image: securePaymentsImage,
             alt: 'Secure payments',
         },
         {
             title: '24/7 Support',
-            description: 'Dedicated expert support whenever you need assistance.',
+            description: 'Find guidance and a direct way to contact our team.',
             image: supportImage,
             alt: '24/7 support',
         },
         {
             title: 'Fast Delivery',
-            description: 'Express shipping on all protocol orders.',
+            description: 'Explore shipping information before you place an order.',
             image: fastDeliveryImage,
             alt: 'Fast delivery',
         },
     ];
-
-    const mostLoved = MOCK_PRODUCTS.filter((product) =>
-        ['120-day-protocol', 'usa-trio', 'iverjohn-3mg', 'iverjohn-6mg', 'covimectin-tablet-12mg', 'fenben-powder', 'mebendazole-500-mg-ivermectin-25mg', 'fenbendazole-tablet'].includes(product.id)
-    );
 
     const featured = MOCK_PRODUCTS.filter((product) =>
         ['fenben-tabs', 'ivermectin-tabs', 'cbd-oil-kids', 'vit-b17-cup', 'ivecop-standard-tablet', 'ivermectin-paste-dewormer', 'ivermectin-tablet', 'covilife-40mg-tablet-ivermectin', 'ivermectin-injection-1'].includes(product.id)
@@ -100,20 +98,16 @@ const Home: React.FC = () => {
                 </div>
             </section>
 
-            <section className="border-y border-[#e3eae4] bg-[#f4f8f4] py-10">
+            <section className="benefits-band" aria-label="Store benefits">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="benefits-grid">
                         {featureHighlights.map((feature) => (
-                            <div key={feature.title} className="flex flex-col items-center rounded-2xl border border-[#e3eae4] bg-white p-5 text-center">
-                                <img
-                                    src={feature.image}
-                                    alt={feature.alt}
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="h-20 w-20 object-contain mb-4"
-                                />
-                                <h3 className="font-bold text-gray-900 mb-1">{feature.title}</h3>
-                                <p className="text-slate-600 text-sm leading-relaxed">{feature.description}</p>
+                            <div key={feature.title} className="benefit-item">
+                                <div className="benefit-icon"><img src={feature.image} alt="" loading="lazy" decoding="async" /></div>
+                                <div className="benefit-copy">
+                                    <h3>{feature.title}</h3>
+                                    <p>{feature.description}</p>
+                                </div>
                             </div>
                         ))}
                     </div>
@@ -122,8 +116,8 @@ const Home: React.FC = () => {
 
             <ProductShowcase />
 
-            <ProductShelf title="Popular Collections" products={mostLoved} />
-            <ProductShelf title="Featured Products" products={featured} tinted />
+            <CollectionCarousel />
+            <FeaturedCarousel products={featured} />
 
             <section className="bg-[#123c36] text-white">
                 <div className="mx-auto grid max-w-7xl lg:grid-cols-2">

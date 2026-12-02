@@ -67,6 +67,24 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://pureprotocols.com/blog/16</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pureprotocols.com/blog/17</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pureprotocols.com/blog/18</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://pureprotocols.com/blog/1</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>

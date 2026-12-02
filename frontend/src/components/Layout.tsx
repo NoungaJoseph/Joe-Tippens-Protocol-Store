@@ -3,6 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer';
 import TopBar from './TopBar';
+import ScrollReveal from './ScrollReveal';
+import CustomerHelper from './CustomerHelper';
 
 interface LayoutProps {
   children: ReactNode;
@@ -24,6 +26,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     <div className="flex flex-col min-h-screen bg-white">
       <TopBar />
       <Header />
+      <ScrollReveal />
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
       <main id="main-content" className="flex-grow" tabIndex={-1}>
         {label && (
@@ -37,6 +40,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         {children}
       </main>
       <Footer />
+      <CustomerHelper />
     </div>
   );
 };

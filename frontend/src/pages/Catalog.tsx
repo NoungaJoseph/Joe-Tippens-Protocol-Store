@@ -226,18 +226,18 @@ const Catalog: React.FC = () => {
 
   const FilterContent = () => (
     <>
-      <div className="mb-8">
-        <h4 className="font-semibold text-gray-900 mb-4">Categories</h4>
-        <div className="space-y-2">
+      <div className="filter-group">
+        <h4 className="filter-heading">Categories <span>{selectedCategories.length ? `${selectedCategories.length} selected` : `${categories.length} options`}</span></h4>
+        <div className="filter-categories">
           {categories.map(cat => (
-            <label key={cat} className="flex items-center cursor-pointer group">
+            <label key={cat} className="block cursor-pointer">
               <input
                 type="checkbox"
                 className="sr-only"
                 checked={selectedCategories.includes(cat)}
                 onChange={() => handleCategoryChange(cat)}
               />
-              <span className={`flex-1 px-3 py-2 rounded-lg border border-gray-200 transition-colors text-sm ${selectedCategories.includes(cat) ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-gray-700 hover:bg-gray-50'}`}>
+              <span className={`filter-choice ${selectedCategories.includes(cat) ? 'is-selected' : ''}`}>
                 {cat}
               </span>
             </label>
@@ -246,64 +246,65 @@ const Catalog: React.FC = () => {
       </div>
 
       {/* Price Range */}
-      <div className="mb-8">
-        <h4 className="font-semibold text-gray-900 mb-4">Price Range</h4>
+      <div className="filter-group">
+        <h4 className="filter-heading">Maximum price <span>${priceRange}</span></h4>
         <div className="px-1">
           <input
             type="range"
+            aria-label="Maximum price"
             min="0"
             max="1000"
             value={priceRange}
             onChange={(e) => setPriceRange(Number(e.target.value))}
-            className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-rose-600"
+            className="filter-range w-full h-2 rounded-lg appearance-none cursor-pointer"
           />
-          <div className="flex justify-between text-sm text-gray-600 mt-2">
+          <div className="flex justify-between text-xs font-semibold text-slate-500 mt-2">
             <span>$0</span>
-            <span>${priceRange}</span>
+            <span>$1000</span>
           </div>
         </div>
       </div>
 
       {/* Prescription Type */}
-      <div className="mb-8">
-        <h4 className="font-semibold text-gray-900 mb-4">Type</h4>
+      <div className="filter-group">
+        <h4 className="filter-heading">Product type</h4>
         <div className="space-y-2">
-          <label className="flex items-center cursor-pointer">
+          <label className={`filter-choice flex items-center cursor-pointer ${prescriptionFilter === 'all' ? 'is-selected' : ''}`}>
             <input
               type="radio"
               name="prescription"
               checked={prescriptionFilter === 'all'}
               onChange={() => setPrescriptionFilter('all')}
-              className="text-rose-600 focus:ring-rose-500"
+              className="accent-[#165c56]"
             />
-            <span className="ml-3 text-gray-700 text-sm">All Products</span>
+            <span className="ml-3 text-sm">All products</span>
           </label>
-          <label className="flex items-center cursor-pointer">
+          <label className={`filter-choice flex items-center cursor-pointer ${prescriptionFilter === 'prescription' ? 'is-selected' : ''}`}>
             <input
               type="radio"
               name="prescription"
               checked={prescriptionFilter === 'prescription'}
               onChange={() => setPrescriptionFilter('prescription')}
-              className="text-rose-600 focus:ring-rose-500"
+              className="accent-[#165c56]"
             />
-            <span className="ml-3 text-gray-700 text-sm">Prescription Only</span>
+            <span className="ml-3 text-sm">Prescription only</span>
           </label>
-          <label className="flex items-center cursor-pointer">
+          <label className={`filter-choice flex items-center cursor-pointer ${prescriptionFilter === 'otc' ? 'is-selected' : ''}`}>
             <input
               type="radio"
               name="prescription"
               checked={prescriptionFilter === 'otc'}
               onChange={() => setPrescriptionFilter('otc')}
-              className="text-rose-600 focus:ring-rose-500"
+              className="accent-[#165c56]"
             />
-            <span className="ml-3 text-gray-700 text-sm">Over-the-Counter</span>
+            <span className="ml-3 text-sm">Over the counter</span>
           </label>
         </div>
       </div>
 
       {/* Clear Filters */}
-      <button onClick={clearFilters} className="w-full bg-gray-200 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-300 transition-colors font-medium text-sm">
-        Clear All Filters
+      <button onClick={clearFilters} className="filter-clear">
+        Reset filters
       </button>
     </>
   );
@@ -514,7 +515,7 @@ const Catalog: React.FC = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search medications..."
-                className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+                className="premium-input w-full px-4 py-3 pl-12"
               />
               <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">
                 <Search size={20} />
@@ -524,7 +525,7 @@ const Catalog: React.FC = () => {
               {/* Mobile Filter Toggle */}
               <button
                 onClick={() => setIsMobileFilterOpen(true)}
-                className="lg:hidden flex-1 px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 text-gray-700 font-medium flex items-center justify-center gap-2"
+                className="lg:hidden flex-1 px-4 py-3 border border-[#cfe2d7] rounded-xl bg-[#f4f8f4] text-[#165c56] font-semibold flex items-center justify-center gap-2"
               >
                 <Filter size={18} /> Filters
               </button>
@@ -532,7 +533,7 @@ const Catalog: React.FC = () => {
               <select
                 value={sortOption}
                 onChange={(e) => setSortOption(e.target.value)}
-                className="flex-1 lg:flex-none w-full lg:w-auto px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500"
+                className="premium-input flex-1 lg:flex-none w-full lg:w-auto px-4 py-3"
               >
                 <option value="">Sort by</option>
                 <option value="price-low">Price: Low to High</option>
@@ -548,38 +549,39 @@ const Catalog: React.FC = () => {
       {/* Main Content */}
       <section className="py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row gap-8">
+          <div className="flex flex-col gap-8">
 
             {/* Mobile Filter Drawer (Overlay) */}
             <div
               className={`fixed inset-0 z-50 lg:hidden transition-opacity duration-300 ${isMobileFilterOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
             >
-              <div className="absolute inset-0 bg-black/50" onClick={() => setIsMobileFilterOpen(false)}></div>
+              <div className="absolute inset-0 bg-[#123c36]/55" onClick={() => setIsMobileFilterOpen(false)}></div>
               <div
-                className={`absolute inset-y-0 right-0 w-full max-w-xs bg-white shadow-xl transform transition-transform duration-300 ease-in-out ${isMobileFilterOpen ? 'translate-x-0' : 'translate-x-full'}`}
+                className={`absolute inset-y-0 right-0 w-full max-w-sm bg-[#f8faf7] shadow-xl transform transition-transform duration-300 ease-in-out ${isMobileFilterOpen ? 'translate-x-0' : 'translate-x-full'}`}
               >
-                <div className="flex items-center justify-between p-4 border-b">
-                  <h3 className="text-xl font-bold text-gray-900">Filters</h3>
-                  <button onClick={() => setIsMobileFilterOpen(false)} className="p-2 hover:bg-gray-100 rounded-full">
+                <div className="flex items-center justify-between px-6 py-5 border-b border-[#dce9e1] bg-white">
+                  <div><span className="premium-kicker">REFINE YOUR SEARCH</span><h3 className="font-serif text-2xl font-bold text-[#123c36]">Filters</h3></div>
+                  <button onClick={() => setIsMobileFilterOpen(false)} aria-label="Close filters" className="p-2 hover:bg-[#edf5f1] rounded-full text-[#165c56]">
                     <X size={24} />
                   </button>
                 </div>
-                <div className="p-6 overflow-y-auto h-[calc(100vh-64px)]">
+                <div className="p-6 overflow-y-auto h-[calc(100vh-88px)]">
                   <FilterContent />
+                  <button onClick={() => setIsMobileFilterOpen(false)} className="premium-button mt-5 w-full px-4 py-3">Show {products.length} products</button>
                 </div>
               </div>
             </div>
 
             {/* Desktop Filter Sidebar */}
-            <div className="hidden lg:block lg:w-1/4">
-              <div className="filter-sidebar rounded-xl p-6 border border-gray-200 shadow-sm">
-                <h3 className="text-xl font-bold text-gray-900 mb-6">Filters</h3>
+            <div className="hidden lg:block w-full">
+              <div className="filter-sidebar p-6 bg-[#f4f8f4]">
+                <span className="premium-kicker">REFINE YOUR SEARCH</span><h3 className="font-serif text-2xl font-bold text-[#123c36] mt-1 mb-6">Filters</h3>
                 <FilterContent />
               </div>
             </div>
 
             {/* Products Grid */}
-            <div className="lg:w-3/4">
+            <div className="w-full">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold text-gray-900">All Medications</h2>
                 <div className="flex items-center gap-4">
@@ -653,7 +655,7 @@ const Catalog: React.FC = () => {
               ) : (
                 <div className="text-center py-20 bg-white rounded-xl shadow-sm border border-gray-100">
                   <p className="text-gray-500 text-lg">No products found matching your criteria.</p>
-                  <button onClick={clearFilters} className="mt-4 text-rose-600 font-medium hover:underline">Clear Filters</button>
+                  <button onClick={clearFilters} className="mt-4 text-[#165c56] font-medium hover:underline">Clear Filters</button>
                 </div>
               )}
             </div>

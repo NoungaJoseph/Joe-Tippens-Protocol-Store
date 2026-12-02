@@ -652,6 +652,58 @@ export const MOCK_PRODUCTS: Product[] = [
 
 export const BLOG_POSTS = [
   {
+    id: 16,
+    title: "How to Compare Medicine Listings Online: Strength, Pack Size and Prescription Status",
+    excerpt: "A practical checklist for reading a medicine listing and knowing which questions to ask before ordering.",
+    content: `
+      <p class="mb-4">Two medicine listings can look similar while describing different strengths, forms, or quantities. Before making a decision, read the complete product name and compare the active ingredient, strength, dosage form, manufacturer, and number of units in the pack. A price comparison only makes sense after those details match.</p>
+      <h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Look beyond the product photo</h2>
+      <p class="mb-4">A photograph may show one packaging version while the written listing describes another. Check the listing details and ask the seller to clarify any mismatch. Confirm the expiration date and inspect the package when it arrives. If the medicine looks different from what you expected, ask a pharmacist before taking it.</p>
+      <h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Check prescription requirements</h2>
+      <p class="mb-4">Prescription medicines should be supplied only with a valid prescription where required. The US FDA advises checking that an online pharmacy is appropriately licensed, has a pharmacist available for questions, and requires prescriptions for prescription medicines. Local rules vary by location.</p>
+      <p class="mb-4">This guide helps you compare listings; it does not recommend a medicine or dose. Ask your clinician or pharmacist whether a product is appropriate for you, especially if you take other medicines.</p>
+      <p class="mb-4"><strong>Source:</strong> <a href="https://www.fda.gov/drugs/besaferx-your-source-online-pharmacy-information/considering-online-pharmacy" target="_blank" rel="noopener noreferrer">FDA: Considering an Online Pharmacy?</a></p>
+    `,
+    image: 'https://images.unsplash.com/photo-1580281657527-47f249e8f4df?auto=format&fit=crop&w=1400&q=85',
+    date: "December 2, 2026",
+    author: "PureProtocol Editorial Team",
+    category: "Shopping Guide"
+  },
+  {
+    id: 17,
+    title: "What a New Medicine Discovery Really Means: Reading Clinical Research",
+    excerpt: "Learn the difference between a laboratory finding, a clinical trial, and an approved treatment.",
+    content: `
+      <p class="mb-4">A headline about a promising compound can be exciting, but an early finding is only the beginning. A laboratory experiment, an animal study, and a human clinical trial answer different questions. Results from one stage do not establish that a treatment is safe or effective for people.</p>
+      <h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Start with the study record</h2>
+      <p class="mb-4">Look for the study population, the intervention tested, its phase, and the outcomes researchers measured. Check whether results are available, how many people participated, and whether the findings apply to the condition mentioned in the headline. ClinicalTrials.gov explains these fields in its guide to reading a study record.</p>
+      <h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">A promising result is not approval</h2>
+      <p class="mb-4">Clinical trials often proceed through phases that examine different questions about safety and effectiveness. Multiple studies may be needed before standard care changes. Discuss any new claim with a qualified clinician before changing treatment or using a product for an unapproved purpose.</p>
+      <p class="mb-4"><strong>Sources:</strong> <a href="https://clinicaltrials.gov/study-basics/learn-about-studies" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov: Learn About Studies</a> and <a href="https://clinicaltrials.gov/study-basics/how-to-read-study-record" target="_blank" rel="noopener noreferrer">How to Read a Study Record</a>.</p>
+    `,
+    image: 'https://images.unsplash.com/photo-1576091160651-e028ca26a943?auto=format&fit=crop&w=1400&q=85',
+    date: "December 2, 2026",
+    author: "PureProtocol Editorial Team",
+    category: "Research Literacy"
+  },
+  {
+    id: 18,
+    title: "After You Order: How to Keep Your Delivery Information Organized",
+    excerpt: "A simple way to keep order numbers, shipping messages and support questions in one place.",
+    content: `
+      <p class="mb-4">After checkout, save your order confirmation and the email address used for the purchase. These details make it easier to look up an order or explain a question to support. Check the shipping policy for any delivery expectations that apply to your location.</p>
+      <h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Keep the key details together</h2>
+      <p class="mb-4">Record the order ID, product names, quantities, shipping address, and any tracking reference you receive. If a tracking link is provided, use it for carrier updates. If a message looks suspicious, return to the store or carrier website directly instead of following an unfamiliar link.</p>
+      <h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">When to contact support</h2>
+      <p class="mb-4">If the address needs correction or the package appears delayed, send support your order ID and a short description of the issue. Avoid sending payment details or sensitive medical information in an ordinary support message. When the package arrives, check that the contents and packaging match your order.</p>
+      <p class="mb-4">Use our <a href="/track-order">order tracking page</a>, <a href="/shipping-policy">shipping policy</a>, or <a href="/contact">contact page</a> for the next step.</p>
+    `,
+    image: 'https://images.unsplash.com/photo-1758523670564-d1d6a734dc0b?auto=format&fit=crop&w=1400&q=85',
+    date: "December 2, 2026",
+    author: "PureProtocol Editorial Team",
+    category: "Order Guide"
+  },
+  {
     id: 1,
     title: "Understanding the Joe Tippens Protocol",
     excerpt: "An in-depth look at the origin, components, and anecdotal success of the Joe Tippens cancer protocol.",

@@ -500,7 +500,7 @@ const ProductDetail: React.FC = () => {
                                 : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
                                 }`}
                         >
-                            Reviews ({verifiedReviewCount})
+                            Reviews{isAuthenticated ? ` (${verifiedReviewCount})` : ''}
                         </button>
                     </div>
 
@@ -529,7 +529,15 @@ const ProductDetail: React.FC = () => {
                             </div>
                         )}
 
-                        {activeTab === 'reviews' && (
+                        {activeTab === 'reviews' && !isAuthenticated && (
+                            <div className="max-w-3xl bg-[#f4f8f4] p-8 sm:p-10">
+                                <h3 className="font-serif text-2xl font-bold text-[#123c36]">Sign in to view reviews</h3>
+                                <p className="mt-3 text-slate-600">Sign in to access this product's review section and share your experience.</p>
+                                <Link to="/login" state={{ from: { pathname: `/product/${product.id}` } }} className="premium-button mt-6 inline-block px-6 py-3">Sign in</Link>
+                            </div>
+                        )}
+
+                        {activeTab === 'reviews' && isAuthenticated && (
                             <div className="max-w-3xl">
                                 <h3 className="text-xl font-bold text-gray-900 mb-6">Customer Reviews</h3>
 

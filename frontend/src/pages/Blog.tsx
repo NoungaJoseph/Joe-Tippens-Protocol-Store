@@ -8,9 +8,9 @@ import useSEO from '../utils/useSEO';
 const Blog: React.FC = () => {
     useSEO({
         title: 'Health Hub & Protocol Articles | PureProtocol',
-        description: 'Explore research, protocols, and wellness insights on Joe Tippens Protocol, Fenbendazole mechanisms, Ivermectin, and integrative healthcare.',
+        description: 'Read practical guides to comparing medicine listings, understanding clinical research, tracking orders, and navigating health information.',
         canonical: '/blog',
-        keywords: 'Joe Tippens Protocol research, cancer adjunct therapy, Fenbendazole science, health articles',
+        keywords: 'medicine listing guide, clinical research guide, order tracking guide, health articles',
     });
 
     const [visibleCount, setVisibleCount] = useState(9);
@@ -41,12 +41,12 @@ const Blog: React.FC = () => {
                                     <img
                                         src={post.image}
                                         alt={post.title}
-                                        className="h-64 w-full rounded-[2rem] object-cover transition-transform duration-500 group-hover:scale-[1.02] cursor-pointer"
+                                        className="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] cursor-pointer"
                                     />
                                 </Link>
                                 <div className="flex flex-col justify-center py-2">
                                     <div className="mb-4">
-                                        <span className="rounded-full bg-emerald-50 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
+                                        <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#165c56]">
                                             {post.category}
                                         </span>
                                     </div>
@@ -74,7 +74,7 @@ const Blog: React.FC = () => {
                     <div className="mt-12 text-center">
                         <button
                             onClick={handleLoadMore}
-                            className="border border-slate-300 bg-white px-8 py-3 rounded-full text-gray-700 transition-colors font-medium hover:bg-gray-50"
+                            className="border-b-2 border-[#165c56] px-2 py-2 text-[#165c56] transition-colors font-semibold hover:text-[#123c36]"
                         >
                             Load More Articles
                         </button>
