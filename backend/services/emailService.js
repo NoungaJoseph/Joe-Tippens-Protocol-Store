@@ -28,8 +28,8 @@ function getResendClient() {
 function getEmailConfig() {
   return {
     emailFrom: process.env.EMAIL_FROM || 'PureProtocol Store <orders@pureprotocols.com>',
-    adminEmail: process.env.ADMIN_EMAIL || process.env.EMAIL_USER || 'Joe.tippens@email.com',
-    supportPhone: process.env.SUPPORT_PHONE || '+1 (579) 501-5923',
+    adminEmail: process.env.ADMIN_EMAIL || 'noungajoseph58@gmail.com',
+    supportPhone: process.env.SUPPORT_PHONE || '+12622569873',
   };
 }
 
@@ -229,17 +229,17 @@ async function sendOrderEmails({ orderId, formData = {}, items = [], total = 0, 
   `;
 
   const customerHtml = wrapEmailLayout({
-    title: `Order Confirmation #${orderId}`,
-    subtitle: 'Thank you for shopping with PureProtocol Store',
+    title: `Order Request Received #${orderId}`,
+    subtitle: 'Thank you for choosing PureProtocol Store',
     bodyHtml: `
       <p style="margin-top:0;">Hello ${firstName},</p>
-      <p>We have received your order <strong>#${safeOrderId}</strong>. Below is your order summary along with your payment instructions.</p>
-      ${getPaymentInstructionsHtml(paymentMethod, orderId, total)}
+      <p>Thank you for your order request. We have received the details for <strong>#${safeOrderId}</strong> and have notified our team.</p>
+      <p><strong>No payment has been collected yet.</strong> We will contact you by email with the next steps for your selected payment method. Please wait for that follow-up before sending any payment.</p>
       <h3 style="margin:20px 0 8px 0;font-size:16px;color:#111827;">Order Summary</h3>
       ${itemsTableHtml}
       <h3 style="margin:20px 0 8px 0;font-size:16px;color:#111827;">Shipping Details</h3>
       ${shippingBlockHtml}
-      <p style="margin-bottom:0;">You can track your order anytime at <a href="https://pureprotocols.com/track-order" style="color:#2d7f78;font-weight:600;">pureprotocols.com/track-order</a>.</p>
+      <p style="margin-bottom:0;">Questions? Reply to this email and include your order reference. You can also visit <a href="https://pureprotocols.com/contact" style="color:#2d7f78;font-weight:600;">our contact page</a>.</p>
     `,
   });
 
@@ -249,6 +249,7 @@ async function sendOrderEmails({ orderId, formData = {}, items = [], total = 0, 
     bodyHtml: `
       <p style="margin-top:0;">A new order has been placed on PureProtocol Store.</p>
       <p><strong>Payment Method:</strong> ${escapeHtml(methodLabel)}<br /><strong>Order Total:</strong> $${formattedTotal} USD</p>
+      <p><strong>Action needed:</strong> Contact the customer to confirm the order and provide payment details. Payment has not been collected.</p>
       ${shippingBlockHtml}
       <h3 style="margin:20px 0 8px 0;font-size:16px;color:#111827;">Items Ordered</h3>
       ${itemsTableHtml}
@@ -262,7 +263,7 @@ async function sendOrderEmails({ orderId, formData = {}, items = [], total = 0, 
         from: emailFrom,
         to: customerEmail,
         replyTo: adminEmail,
-        subject: `Order Confirmed #${orderId} — Payment Instructions (${methodLabel})`,
+        subject: `We received your order request #${orderId} | PureProtocol Store`,
         html: customerHtml,
       })
     );

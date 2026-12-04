@@ -124,7 +124,7 @@ const Footer: React.FC = () => {
             <h4 className="mb-4 border-b-2 border-black pb-2 text-3xl font-black tracking-[-0.04em] text-[#2d7f78] sm:text-4xl">Support</h4>
             <ul className="space-y-3 text-lg leading-tight text-slate-900 sm:text-2xl">
               <li className="flex items-center gap-3"><Mail size={22} className="text-[#e6246f]" /> Joe.tippens@email.com</li>
-              <li className="flex items-center gap-3"><Phone size={22} className="text-[#e6246f]" /> +1(579) 5015923</li>
+              <li className="flex items-center gap-3"><Phone size={22} className="text-[#e6246f]" /> +12622569873</li>
               <li className="flex items-center gap-3"><MapPin size={22} className="text-[#e6246f]" /> USA</li>
             </ul>
           </div>

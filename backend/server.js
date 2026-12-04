@@ -108,8 +108,8 @@ app.post("/api/order", limiter, optionalAuth, async (req, res) => {
     total,
     paymentMethod,
   }).catch(() => null);
-  if (!saved && !emailResult?.admin?.ok) {
-    return res.status(503).json({ error: "Unable to submit your order." });
+  if (!emailResult?.admin?.ok || !emailResult?.customer?.ok) {
+    return res.status(503).json({ error: "Unable to send both order emails. Contact support before trying again if you received a confirmation email." });
   }
 
   return res.status(200).json({
