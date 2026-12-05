@@ -132,7 +132,6 @@ const ProductDetail: React.FC = () => {
     const [selectedImage, setSelectedImage] = useState('');
 
     const [showNotification, setShowNotification] = useState(false);
-    const [activeTab, setActiveTab] = useState<'description' | 'additional' | 'reviews'>('description');
     const [userRating, setUserRating] = useState(0);
     const [hoverRating, setHoverRating] = useState(0);
 
@@ -291,6 +290,7 @@ const ProductDetail: React.FC = () => {
         setQuestionForm({ name: '', email: '', question: '' });
     };
 
+    const badgeClass = product.prescription ? 'bg-red-500' : 'bg-green-500';
     const badgeText = product.prescription ? 'Prescription Required' : 'Over-the-Counter';
 
     // Images array
@@ -305,25 +305,49 @@ const ProductDetail: React.FC = () => {
 
                 {/* Main Product Section */}
                 <div className="mb-12 border-b border-gray-200 pb-12">
-                    <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+                    <div className="flex flex-col gap-12 lg:flex-row">
                         {/* Image Column */}
-                        <div className="flex min-w-0 flex-col items-center bg-white">
-                            <button
-                                type="button"
-                                onClick={() => setIsGalleryOpen(true)}
-                                aria-label="Enlarge product image"
-                                className="group relative flex aspect-square w-full max-w-lg items-center justify-center bg-white p-4 sm:p-8"
+                        <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden bg-white p-4 lg:p-8">
+                            {/* Main Image with Hover Zoom and 3D Rotation */}
+                            <div
+                                className="w-full max-w-md aspect-square mb-8 bg-white flex items-center justify-center overflow-hidden group perspective-1000"
+                                onMouseMove={(e) => {
+                                    const rect = e.currentTarget.getBoundingClientRect();
+                                    const x = e.clientX - rect.left;
+                                    const y = e.clientY - rect.top;
+
+                                    const centerX = rect.width / 2;
+                                    const centerY = rect.height / 2;
+
+                                    const rotateX = ((y - centerY) / centerY) * -15; // Max 15 degree tilt
+                                    const rotateY = ((x - centerX) / centerX) * 15;
+
+                                    const img = e.currentTarget.querySelector('img');
+                                    if (img) {
+                                        img.style.transform = `scale(1.15) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                                    }
+                                }}
+                                onMouseLeave={(e) => {
+                                    const img = e.currentTarget.querySelector('img');
+                                    if (img) {
+                                        img.style.transform = `scale(1) rotateX(0deg) rotateY(0deg)`;
+                                    }
+                                }}
+                                style={{ transformStyle: 'preserve-3d' }}
                             >
                                 <img
                                     src={selectedImage || product.image}
                                     alt={product.name}
-                                    fetchPriority="high"
-                                    className="h-full w-full object-contain group-hover:scale-[1.03] transition-transform"
+                                    className="w-full h-full object-contain transition-transform duration-200 ease-out will-change-transform cursor-zoom-in"
+                                    onClick={() => setIsGalleryOpen(true)}
                                 />
-                                <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 bg-white px-3 py-2 text-sm font-semibold text-[#165c56]">
-                                    <Eye size={16} aria-hidden="true" /> Enlarge photo
-                                </span>
-                            </button>
+                                {/* Reflection Overlay */}
+                                <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/10 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                                {/* Zoom Hint */}
+                                <div className="absolute bottom-4 right-4 bg-black/50 backdrop-blur-md text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0 pointer-events-none">
+                                    <Eye size={16} />
+                                </div>
+                            </div>
 
                             {/* Gallery Thumbs */}
                             {allImages.length > 1 && (
@@ -332,29 +356,30 @@ const ProductDetail: React.FC = () => {
                                         <button
                                             key={idx}
                                             onClick={() => setSelectedImage(img)}
-                                            type="button"
-                                            aria-label={`Show product photo ${idx + 1}`}
-                                            aria-pressed={(selectedImage || product.image) === img}
-                                            className={`h-16 w-16 shrink-0 border-b-2 p-1 ${(selectedImage || product.image) === img ? 'border-[#165c56]' : 'border-transparent hover:border-slate-300'}`}
+                                            className={`w-20 h-20 flex-shrink-0 rounded-2xl border-2 transition-all duration-300 overflow-hidden shadow-sm ${selectedImage === img ? 'border-green-500 scale-105 shadow-green-100' : 'border-white hover:border-gray-200 hover:scale-105'}`}
                                         >
-                                            <img src={img} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
+                                            <img src={img} alt={`View ${idx}`} className="w-full h-full object-cover" />
                                         </button>
                                     ))}
                                 </div>
                             )}
 
+                            <div className="absolute top-4 left-4 z-10 lg:top-8 lg:left-8">
+                                <span className={`${badgeClass} text-white text-[10px] font-black px-4 py-2 rounded-full shadow-xl uppercase tracking-[0.2em]`}>
+                                    {badgeText}
+                                </span>
+                            </div>
                         </div>
 
                         {/* Details Column */}
-                        <div className="min-w-0 py-2 lg:py-5">
-                            <div className="mb-4 flex flex-wrap items-center gap-2">
+                        <div className="flex-1 py-2 lg:py-8">
+                            <div className="flex items-center gap-2 mb-4">
                                 <span className="text-sm font-bold text-green-700 uppercase tracking-wider bg-green-50 px-2 py-1 rounded">
                                     {product.category}
                                 </span>
-                                <span className="text-sm font-semibold text-slate-700">{badgeText}</span>
                             </div>
 
-                            <h1 className="mb-2 font-serif text-3xl font-bold leading-tight text-[#123c36] md:text-5xl">{product.name}</h1>
+                            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">{product.name}</h1>
                             <p className="text-gray-500 font-medium mb-6 text-lg">{product.brand}</p>
 
                             <div className="flex items-baseline gap-4 mb-6">
@@ -368,9 +393,9 @@ const ProductDetail: React.FC = () => {
                                 )}
                             </div>
 
-                            <a href="#product-information" onClick={() => setActiveTab('description')} className="mb-6 inline-block text-sm font-semibold text-[#165c56] underline underline-offset-4">
-                                Read product description
-                            </a>
+                            <div className="prose prose-gray mb-8 text-gray-600 leading-relaxed whitespace-pre-wrap">
+                                <p>{product.description}</p>
+                            </div>
 
                             {/* Product Options (Dynamic) */}
                             {product.options && product.options.map((option, idx) => (
@@ -395,6 +420,11 @@ const ProductDetail: React.FC = () => {
                                     </div>
                                 </div>
                             ))}
+
+                            {/* Stock Status */}
+                            <div className="flex items-center gap-2 text-green-600 font-medium mb-8 bg-green-50 p-3 rounded-lg w-fit">
+                                <CheckCircle size={18} /> In Stock - Ready to Ship
+                            </div>
 
                             <div className="flex flex-col sm:flex-row gap-4 mb-8">
                                 <div className="flex items-center border border-gray-300 rounded-lg bg-white shadow-sm h-14 w-full sm:w-auto justify-between sm:justify-start">
@@ -421,11 +451,11 @@ const ProductDetail: React.FC = () => {
                                     <button
                                         type="button"
                                         onClick={handleAddToCart}
-                                        className="flex-1 bg-[#165c56] text-white h-14 rounded-lg hover:bg-[#123c36] transition-colors flex items-center justify-center gap-2 font-bold text-lg w-full"
+                                        className="flex-1 bg-green-700 text-white h-14 rounded-lg hover:bg-green-800 transition-all shadow-lg hover:shadow-green-200 flex items-center justify-center gap-2 font-bold text-lg w-full"
                                     >
                                         <ShoppingCart size={22} /> Add to Cart
                                     </button>
-                                    
+
                                     <button
                                         type="button"
                                         aria-label={isSaved ? 'Remove from saved products' : 'Save product'}
@@ -471,7 +501,7 @@ const ProductDetail: React.FC = () => {
                 </div>
 
                 {/* Product Tabs Section */}
-                <div id="product-information" className="scroll-mt-6 border-t border-gray-200">
+                <div className="border-t border-gray-200">
                     {/* Tabs Header */}
                     <div className="flex overflow-x-auto whitespace-nowrap border-b border-gray-200 scrollbar-hide">
                         <button
@@ -500,14 +530,14 @@ const ProductDetail: React.FC = () => {
                                 : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
                                 }`}
                         >
-                            Reviews{isAuthenticated ? ` (${verifiedReviewCount})` : ''}
+                            Reviews ({verifiedReviewCount})
                         </button>
                     </div>
 
                     {/* Tab Content */}
                     <div className="py-8 lg:py-12">
                         {activeTab === 'description' && (
-                            <div className="max-w-3xl whitespace-pre-wrap text-base leading-8 text-slate-700">
+                            <div className="prose prose-gray max-w-none text-gray-600 whitespace-pre-wrap">
                                 <h3 className="text-xl font-bold text-gray-900 mb-4">Product Description</h3>
                                 <p>{product.description}</p>
                             </div>
@@ -529,15 +559,7 @@ const ProductDetail: React.FC = () => {
                             </div>
                         )}
 
-                        {activeTab === 'reviews' && !isAuthenticated && (
-                            <div className="max-w-3xl bg-[#f4f8f4] p-8 sm:p-10">
-                                <h3 className="font-serif text-2xl font-bold text-[#123c36]">Sign in to view reviews</h3>
-                                <p className="mt-3 text-slate-600">Sign in to access this product's review section and share your experience.</p>
-                                <Link to="/login" state={{ from: { pathname: `/product/${product.id}` } }} className="premium-button mt-6 inline-block px-6 py-3">Sign in</Link>
-                            </div>
-                        )}
-
-                        {activeTab === 'reviews' && isAuthenticated && (
+                        {activeTab === 'reviews' && (
                             <div className="max-w-3xl">
                                 <h3 className="text-xl font-bold text-gray-900 mb-6">Customer Reviews</h3>
 
@@ -579,76 +601,76 @@ const ProductDetail: React.FC = () => {
                                         <h4 className="text-lg font-bold text-gray-900 mb-1">Leave a review</h4>
                                         <p className="text-gray-500 text-sm mb-6">Your email address will not be published. Required fields are marked *</p>
 
-                                    <form
-                                        action={FORMSPREE_ENDPOINT}
-                                        method="POST"
-                                        className="space-y-6"
-                                    >
-                                        <input type="hidden" name="product_name" value={product.name} />
-                                        <input type="hidden" name="_subject" value={`New Review for ${product.name}`} />
-                                        <div>
-                                            <label className="block text-sm font-bold text-gray-700 mb-2">Your rating *</label>
-                                            <div className="flex gap-1">
-                                                <input type="hidden" name="rating" value={userRating} />
-                                                {[1, 2, 3, 4, 5].map((star) => (
-                                                    <button
-                                                        key={star}
-                                                        type="button"
-                                                        aria-label={`Rate ${star} out of 5 stars`}
-                                                        onClick={() => setUserRating(star)}
-                                                        onMouseEnter={() => setHoverRating(star)}
-                                                        onMouseLeave={() => setHoverRating(0)}
-                                                        className="focus:outline-none transition-transform hover:scale-110"
-                                                    >
-                                                        <Star
-                                                            size={24}
-                                                            className={`${(hoverRating || userRating) >= star ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`}
-                                                        />
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        </div>
-
-                                        <div>
-                                            <label className="block text-sm font-bold text-gray-700 mb-2">Your review *</label>
-                                            <textarea
-                                                name="review"
-                                                rows={5}
-                                                required
-                                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent transition-all"
-                                                placeholder="Write your review here..."
-                                            ></textarea>
-                                        </div>
-
-                                        <div className="space-y-6 md:space-y-0 md:flex md:gap-6">
-                                            <div className="flex-1">
-                                                <label className="block text-sm font-bold text-gray-700 mb-2">Name *</label>
-                                                <input
-                                                    type="text"
-                                                    name="author_name"
-                                                    required
-                                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent"
-                                                />
-                                            </div>
-                                            <div className="flex-1">
-                                                <label className="block text-sm font-bold text-gray-700 mb-2">Email *</label>
-                                                <input
-                                                    type="email"
-                                                    name="email"
-                                                    required
-                                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent"
-                                                />
-                                            </div>
-                                        </div>
-
-                                        <button
-                                            type="submit"
-                                            className="bg-rose-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-rose-700 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                                        <form
+                                            action={FORMSPREE_ENDPOINT}
+                                            method="POST"
+                                            className="space-y-6"
                                         >
-                                            Submit
-                                        </button>
-                                    </form>
-                                </div>
+                                            <input type="hidden" name="product_name" value={product.name} />
+                                            <input type="hidden" name="_subject" value={`New Review for ${product.name}`} />
+                                            <div>
+                                                <label className="block text-sm font-bold text-gray-700 mb-2">Your rating *</label>
+                                                <div className="flex gap-1">
+                                                    <input type="hidden" name="rating" value={userRating} />
+                                                    {[1, 2, 3, 4, 5].map((star) => (
+                                                        <button
+                                                            key={star}
+                                                            type="button"
+                                                            aria-label={`Rate ${star} out of 5 stars`}
+                                                            onClick={() => setUserRating(star)}
+                                                            onMouseEnter={() => setHoverRating(star)}
+                                                            onMouseLeave={() => setHoverRating(0)}
+                                                            className="focus:outline-none transition-transform hover:scale-110"
+                                                        >
+                                                            <Star
+                                                                size={24}
+                                                                className={`${(hoverRating || userRating) >= star ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`}
+                                                            />
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            <div>
+                                                <label className="block text-sm font-bold text-gray-700 mb-2">Your review *</label>
+                                                <textarea
+                                                    name="review"
+                                                    rows={5}
+                                                    required
+                                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent transition-all"
+                                                    placeholder="Write your review here..."
+                                                ></textarea>
+                                            </div>
+
+                                            <div className="space-y-6 md:space-y-0 md:flex md:gap-6">
+                                                <div className="flex-1">
+                                                    <label className="block text-sm font-bold text-gray-700 mb-2">Name *</label>
+                                                    <input
+                                                        type="text"
+                                                        name="author_name"
+                                                        required
+                                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+                                                    />
+                                                </div>
+                                                <div className="flex-1">
+                                                    <label className="block text-sm font-bold text-gray-700 mb-2">Email *</label>
+                                                    <input
+                                                        type="email"
+                                                        name="email"
+                                                        required
+                                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+                                                    />
+                                                </div>
+                                            </div>
+
+                                            <button
+                                                type="submit"
+                                                className="bg-rose-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-rose-700 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                                            >
+                                                Submit
+                                            </button>
+                                        </form>
+                                    </div>
                                 ) : (
                                     <div className="bg-gray-50 rounded-lg p-6 text-center border border-gray-200 mt-8">
                                         <h4 className="text-lg font-bold text-gray-900 mb-2">Want to leave a review?</h4>

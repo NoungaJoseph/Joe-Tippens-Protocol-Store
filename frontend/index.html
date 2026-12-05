@@ -6,36 +6,50 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=GT-5M87Z8H6"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
 
     gtag('config', 'GT-5M87Z8H6');
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pure Protocol | Product Catalog</title>
+  <title>PureProtocol | Joe Tippens Protocol Store & Alternative Therapeutics</title>
   <meta name="description"
-    content="Browse the Pure Protocol catalog, compare product details, and find shipping, order tracking, and customer support information." />
+    content="Official Joe Tippens Protocol & PureProtocol store. Buy high-purity Fenbendazole, Ivermectin, Vitamin B17 & oncology supplements with fast worldwide shipping." />
+  <meta name="keywords"
+    content="Joe Tippens Protocol, Fenbendazole, Ivermectin, PureProtocol, Mebendazole, Cancer Adjunct Protocol, Vitamin B17, Supplements, Online Pharmacy" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <link rel="icon" type="image/svg+xml" href="/src/assets/images/logo-v2.svg" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="canonical" href="https://pureprotocols.com/" />
   <meta name="google-site-verification" content="3d5a26ff8e1511c1" />
+
+  <!-- Geographic SEO & Regional Meta Tags -->
+  <meta name="geo.region" content="US" />
+  <meta name="geo.placename" content="United States" />
+  <meta name="geo.position" content="37.0902;-95.7129" />
+  <meta name="ICBM" content="37.0902, -95.7129" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pureprotocols.com/" />
   <meta property="og:site_name" content="PureProtocol Store" />
-  <meta property="og:title" content="Pure Protocol | Product Catalog" />
+  <meta property="og:title" content="PureProtocol | Joe Tippens Protocol Store & Supplements" />
   <meta property="og:description"
-    content="Browse the Pure Protocol catalog, compare product details, and find shipping, order tracking, and customer support information." />
+    content="Official Joe Tippens Protocol & PureProtocol store. Buy high-purity Fenbendazole, Ivermectin, Vitamin B17 & oncology supplements with fast worldwide shipping." />
   <meta property="og:image" content="https://pureprotocols.com/logo-v2.png" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://pureprotocols.com/" />
-  <meta name="twitter:title" content="Pure Protocol | Product Catalog" />
+  <meta name="twitter:title" content="PureProtocol | Joe Tippens Protocol Store & Supplements" />
   <meta name="twitter:description"
-    content="Browse the Pure Protocol catalog, compare product details, and find shipping, order tracking, and customer support information." />
+    content="Official Joe Tippens Protocol & PureProtocol store. Buy high-purity Fenbendazole, Ivermectin, Vitamin B17 & oncology supplements with fast worldwide shipping." />
   <meta name="twitter:image" content="https://pureprotocols.com/logo-v2.png" />
+
+  <!-- US Geographic Targeting & Internationalization -->
+  <link rel="alternate" href="https://pureprotocols.com/" hreflang="en-US" />
+  <link rel="alternate" href="https://pureprotocols.com/" hreflang="x-default" />
 
   <!-- Structured Data: JSON-LD for Google & Generative Engine Optimization (GEO) -->
   <script type="application/ld+json">
@@ -46,19 +60,38 @@
         "@type": "OnlineStore",
         "@id": "https://pureprotocols.com/#organization",
         "name": "PureProtocol Store",
+        "alternateName": "Joe Tippens Protocol Store",
         "url": "https://pureprotocols.com",
         "logo": "https://pureprotocols.com/logo-v2.png",
         "image": "https://pureprotocols.com/logo-v2.png",
-        "description": "Product catalog, shipping information, order tracking, and customer support.",
+        "description": "Trusted source for Joe Tippens Protocol supplements, Fenbendazole, Ivermectin, and specialized wellness therapeutics.",
         "telephone": "+12622569873",
-        "email": "Joe.tippens@email.com"
+        "email": "Joe.tippens@email.com",
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "paymentAccepted": "Credit Card, Cryptocurrency, Bank Wire, Zelle, CashApp, Stripe",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "United States" },
+          { "@type": "Country", "name": "Canada" },
+          { "@type": "Country", "name": "United Kingdom" },
+          { "@type": "Country", "name": "Australia" }
+        ]
       },
       {
         "@type": "WebSite",
         "@id": "https://pureprotocols.com/#website",
         "url": "https://pureprotocols.com",
         "name": "PureProtocol Store",
-        "publisher": { "@id": "https://pureprotocols.com/#organization" }
+        "publisher": { "@id": "https://pureprotocols.com/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://pureprotocols.com/all-pills?search={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
       }
     ]
   }
@@ -99,8 +132,13 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
     }
 
     .card-hover {
@@ -224,7 +262,8 @@
     .trust-badge {
       animation: pulse 2s infinite;
       display: inline-flex;
-      align-items: center; gap: 0.25rem;
+      align-items: center;
+      gap: 0.25rem;
     }
 
     @keyframes pulse {
@@ -344,14 +383,17 @@
   <div id="root">
     <!-- Static semantic fallback for search engine crawlers (Bingbot, Googlebot) before React mounts -->
     <header class="sr-only">
-      <h1>Pure Protocol Product Catalog</h1>
-      <p>Browse product information, shipping details, and order support.</p>
+      <h1>PureProtocol - Joe Tippens Protocol Store & Alternative Therapeutics</h1>
+      <p>Official destination for Joe Tippens Protocol supplements, Fenbendazole, Ivermectin, and specialized wellness
+        therapeutics.</p>
     </header>
   </div>
   <noscript>
-    <div style="padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align: center; max-width: 800px; margin: 0 auto;">
-      <h1>Pure Protocol Product Catalog</h1>
-      <p>Browse product information, shipping details, and order support.</p>
+    <div
+      style="padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align: center; max-width: 800px; margin: 0 auto;">
+      <h1>PureProtocol - Joe Tippens Protocol Store & Alternative Therapeutics</h1>
+      <p>Official destination for Joe Tippens Protocol supplements, Fenbendazole, Ivermectin, and specialized wellness
+        therapeutics with fast worldwide shipping.</p>
     </div>
   </noscript>
   <script type="module" src="/src/index.tsx"></script>
