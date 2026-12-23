@@ -1,111 +1,71 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Headphones, PackageSearch, Search, Truck, X } from 'lucide-react';
-
-const DISPLAY_TIME = 10_000;
-const BETWEEN_MESSAGES = 15_000;
-const FIRST_MESSAGE_DELAY = 7_000;
-
-const messages = [
-  {
-    eyebrow: 'Find what you need',
-    title: 'Looking for a specific product?',
-    text: 'Browse the full catalog and use the search and category filters to narrow the results.',
-    action: 'Search the catalog',
-    to: '/all-pills',
-    icon: Search,
-  },
-  {
-    eyebrow: 'Order updates',
-    title: 'Already placed an order?',
-    text: 'Keep your order details nearby and visit the tracking page for the latest delivery information.',
-    action: 'Track my order',
-    to: '/track-order',
-    icon: PackageSearch,
-  },
-  {
-    eyebrow: 'Delivery guide',
-    title: 'Have a shipping question?',
-    text: 'Review delivery information and what to expect before completing your purchase.',
-    action: 'View shipping policy',
-    to: '/shipping-policy',
-    icon: Truck,
-  },
-  {
-    eyebrow: 'Customer support',
-    title: 'Need help choosing your next step?',
-    text: 'Send the support team your question and they will help you find the right store information.',
-    action: 'Contact support',
-    to: '/contact',
-    icon: Headphones,
-  },
-];
+import { useState, type FormEvent } from 'react';
+import { MessageCircle, Send, X } from 'lucide-react';
+import { API_URL } from '../config/api';
 
 const CustomerHelper = () => {
-  const { pathname } = useLocation();
-  const [index, setIndex] = useState(0);
-  const [visible, setVisible] = useState(false);
-  const displayTimer = useRef<number | undefined>(undefined);
-  const nextTimer = useRef<number | undefined>(undefined);
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
-  const clearDisplayTimer = () => window.clearTimeout(displayTimer.current);
-
-  const scheduleNext = (delay = BETWEEN_MESSAGES) => {
-    window.clearTimeout(nextTimer.current);
-    nextTimer.current = window.setTimeout(() => setVisible(true), delay);
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setStatus('sending');
+    try {
+      const response = await fetch(`${API_URL}/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject: 'Website chat inquiry', message }),
+      });
+      if (!response.ok) throw new Error('Support request failed');
+      setStatus('sent');
+      setMessage('');
+    } catch {
+      setStatus('error');
+    }
   };
-
-  const close = () => {
-    setVisible(false);
-    setIndex((current) => (current + 1) % messages.length);
-    scheduleNext();
-  };
-
-  useEffect(() => {
-    scheduleNext(FIRST_MESSAGE_DELAY);
-    return () => window.clearTimeout(nextTimer.current);
-  }, []);
-
-  useEffect(() => {
-    if (!visible) return;
-    clearDisplayTimer();
-    displayTimer.current = window.setTimeout(close, DISPLAY_TIME);
-    return clearDisplayTimer;
-  }, [visible, index]);
-
-  useEffect(() => {
-    setVisible(false);
-  }, [pathname]);
-
-  if (!visible) return null;
-  const message = messages[index];
-  const Icon = message.icon;
 
   return (
-    <aside
-      className="customer-helper"
-      role="status"
-      aria-live="polite"
-      aria-label="Helpful store suggestion"
-      onMouseEnter={clearDisplayTimer}
-      onMouseLeave={() => { displayTimer.current = window.setTimeout(close, DISPLAY_TIME); }}
-      onFocus={clearDisplayTimer}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) displayTimer.current = window.setTimeout(close, DISPLAY_TIME);
-      }}
-    >
-      <button type="button" className="customer-helper-close" onClick={close} aria-label="Close suggestion">
-        <X size={18} aria-hidden="true" />
+    <div className="support-chat">
+      {open && (
+        <section className="support-chat-panel" aria-label="Contact customer support">
+          <header className="support-chat-header">
+            <div className="support-chat-avatar" aria-hidden="true"><MessageCircle size={21} strokeWidth={2.2} /></div>
+            <div className="support-chat-heading">
+              <h2>How can we help?</h2>
+              <p><span className="support-chat-online" aria-hidden="true" /> PureProtocol customer care</p>
+            </div>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close support chat"><X size={19} /></button>
+          </header>
+          <div className="support-chat-body">
+            {status === 'sent' ? (
+              <div className="support-chat-success" role="status">
+                <strong>Thanks, {name}.</strong>
+                <p>Your message has been sent. We’ll reply to {email} by email.</p>
+                <button type="button" onClick={() => setStatus('idle')}>Send another message</button>
+              </div>
+            ) : (
+              <>
+                <p className="support-chat-prompt">Need something? Tell us how we can help.</p>
+                <form onSubmit={submit} className="support-chat-form">
+                  <label>Name<input required maxLength={100} autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} /></label>
+                  <label>Email<input required type="email" maxLength={254} autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label>
+                  <label>Message<textarea required maxLength={4000} rows={3} value={message} onChange={(event) => setMessage(event.target.value)} /></label>
+                  {status === 'error' && <p className="support-chat-error" role="alert">Couldn’t send your message. Please try again.</p>}
+                  <button type="submit" disabled={status === 'sending'}><Send size={16} />{status === 'sending' ? 'Sending…' : 'Send message'}</button>
+                </form>
+              </>
+            )}
+          </div>
+          <p className="support-chat-compose">Replies are sent to your email address.</p>
+        </section>
+      )}
+      <button className="support-chat-launcher" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? 'Close customer support' : 'Open customer support'}>
+        {open ? <X size={22} /> : <MessageCircle size={22} />}
+        <span>{open ? 'Close' : 'Need help?'}</span>
       </button>
-      <div className="customer-helper-icon" aria-hidden="true"><Icon size={23} /></div>
-      <div>
-        <p className="customer-helper-eyebrow">{message.eyebrow}</p>
-        <h2>{message.title}</h2>
-        <p className="customer-helper-copy">{message.text}</p>
-        <Link to={message.to} className="customer-helper-action" onClick={close}>{message.action} <span aria-hidden="true">→</span></Link>
-      </div>
-      <div className="customer-helper-progress" aria-hidden="true" />
-    </aside>
+    </div>
   );
 };
 
