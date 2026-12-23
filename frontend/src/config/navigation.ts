@@ -7,7 +7,7 @@ export const NAV_LINKS = [
 ];
 
 const CATEGORY_IMAGES: Record<string, string> = {
-  'Anti Cancer': antiCancerImage, 'Anti Fungal': antiFungalImage, 'Anti-Parasites': wormImage,
+  'Anti Cancer': antiCancerImage, Cancer: antiCancerImage, 'Anti Fungal': antiFungalImage, 'Anti-Parasites': wormImage,
   'Cardiac Care': cardiacImage, CBD: herbalImage, 'Colon Care': colonImage,
   'Erectile Dysfunction': edImage, 'HIV-AIDS': hivAidsImage, Injections: lifeSavingImage,
   Ivermectin: ivermectinImage, Oncology: antiCancerImage, Protocols: lifeSavingImage,
@@ -25,7 +25,7 @@ const CATEGORY_IMAGES: Record<string, string> = {
 };
 
 export const CATALOG_CATEGORIES = [
-  'Anti Cancer', 'Anti Fungal', 'Anti-Parasites', 'Cardiac Care', 'CBD', 'Colon Care',
+  'Cancer', 'Anti Cancer', 'Anti Viral', 'Anti Fungal', 'Anti-Parasites', 'Cardiac Care', 'CBD', 'Colon Care',
   'Erectile Dysfunction', 'HIV-AIDS', 'Injections', 'Ivermectin', 'Oncology',
   'Protocols', 'Semaglutide', 'Supplements',
 ].map((label) => ({ label, image: CATEGORY_IMAGES[label], path: `/all-pills?category=${encodeURIComponent(label)}` }));

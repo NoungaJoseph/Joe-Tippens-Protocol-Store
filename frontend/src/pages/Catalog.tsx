@@ -12,7 +12,7 @@ import {
 import { useCart } from '../context/CartContext';
 import freeDeliveryPromo from '../assets/promo/free delivery.png';
 import allCategoryBanner from '../assets/images/all-category-banner.jpg';
-import { hasProductsForCatalogPath } from '../utils/catalogVisibility';
+import { getProductCategories, hasProductsForCatalogPath } from '../utils/catalogVisibility';
 import useSEO from '../utils/useSEO';
 
 const trendingSearchImages = import.meta.glob('../assets/trendind searchs/*', {
@@ -51,7 +51,10 @@ const Catalog: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
 
   // Extract unique categories
-  const categories = useMemo(() => Array.from(new Set(MOCK_PRODUCTS.map(p => p.category))), []);
+  const categories = useMemo(
+    () => Array.from(new Set(MOCK_PRODUCTS.flatMap(p => getProductCategories(p)))),
+    []
+  );
 
   // Handle URL params for category and search
   useEffect(() => {
@@ -59,8 +62,12 @@ const Catalog: React.FC = () => {
     const category = params.get('category');
     const search = params.get('search');
 
-    if (category && categories.includes(category)) {
-      setSelectedCategories([category]);
+    const matchedCategory = category
+      ? categories.find(c => c.toLowerCase() === category.trim().toLowerCase())
+      : undefined;
+
+    if (matchedCategory) {
+      setSelectedCategories([matchedCategory]);
     } else {
       setSelectedCategories([]);
     }
@@ -74,10 +81,17 @@ const Catalog: React.FC = () => {
 
   // Filter Logic
   useEffect(() => {
+    const normalizedSearch = searchTerm.trim().toLowerCase();
     let filtered = MOCK_PRODUCTS.filter(product => {
-      const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
+      const productCategories = getProductCategories(product);
+      const matchesSearch =
+        !normalizedSearch ||
+        product.name.toLowerCase().includes(normalizedSearch) ||
+        productCategories.some(cat => cat.toLowerCase().includes(normalizedSearch));
       const matchesPrice = product.price <= priceRange;
-      const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(product.category);
+      const matchesCategory =
+        selectedCategories.length === 0 ||
+        selectedCategories.some(cat => productCategories.includes(cat));
       const matchesPrescription =
         prescriptionFilter === 'all' ||
         (prescriptionFilter === 'prescription' && product.prescription) ||
@@ -152,12 +166,13 @@ const Catalog: React.FC = () => {
     { title: 'ALZHEIMER', subtitle: 'Medication', href: '/all-pills?search=alzheimer', image: findTrendingImage('ALZHEIMER.png') },
     { title: 'ADDICTION', subtitle: 'Medication', href: '/all-pills?search=addiction', image: findTrendingImage('ADDICTION.png') },
     { title: 'ANTI BIOTICS', subtitle: 'Medication', href: '/all-pills?search=antibiotic', image: findTrendingImage('ANTI BIOTIC.png') },
+    { title: 'CANCER', subtitle: 'Protocol & Care', href: '/all-pills?category=Cancer', image: findTrendingImage('ANTI CANCER.png') },
     { title: 'ANTI CANCER', subtitle: 'Medication', href: '/all-pills?category=Anti%20Cancer', image: findTrendingImage('ANTI CANCER.png') },
     { title: 'ANTI FUNGAL', subtitle: 'Medication', href: '/all-pills?category=Anti Fungal', image: findTrendingImage('ANTI FUNGAL.png') },
     { title: 'ANTI MALERIAL', subtitle: 'Medication', href: '/all-pills?search=anti malarial', image: findTrendingImage('ANTI MALERIAL.png') },
     { title: 'ANTI MIGRAINE', subtitle: 'Medication', href: '/all-pills?search=migraine', image: findTrendingImage('ANTI MIGRAINE.png') },
     { title: 'ANTI PARKINSONIAN', subtitle: 'Medication', href: '/all-pills?search=parkinsonian', image: findTrendingImage('ANTI PARKINSONIAN.png') },
-    { title: 'ANTI VIRAL', subtitle: 'Medication', href: '/all-pills?search=anti viral', image: findTrendingImage('ANTI VIRAL.png') },
+    { title: 'ANTI VIRAL', subtitle: 'Medication', href: '/all-pills?category=Anti%20Viral', image: findTrendingImage('ANTI VIRAL.png') },
     { title: 'ANTI WORM', subtitle: 'Medication', href: '/all-pills?search=worm', image: findTrendingImage('ANTI WORM.png') },
     { title: 'ARTHRITIS', subtitle: 'Medication', href: '/all-pills?search=arthritis', image: findTrendingImage('ARTHRITIS.png') },
     { title: 'ANXIETY', subtitle: 'Medication', href: '/all-pills?search=anxiety', image: findTrendingImage('ANXIETY.png') },

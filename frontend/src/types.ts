@@ -8,6 +8,7 @@ export interface Product {
   image: string;
   images?: string[];
   category: string;
+  categories?: string[];
   dosage?: string;
   rating: number;
   reviews: number;

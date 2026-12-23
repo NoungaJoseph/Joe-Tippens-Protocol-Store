@@ -70,9 +70,10 @@ const Home: React.FC = () => {
         ['fenben-tabs', 'ivermectin-tabs', 'cbd-oil-kids', 'vit-b17-cup', 'ivecop-standard-tablet', 'ivermectin-paste-dewormer', 'ivermectin-tablet', 'covilife-40mg-tablet-ivermectin', 'ivermectin-injection-1'].includes(product.id)
     );
 
-    const newArrivals = MOCK_PRODUCTS.filter((product) =>
-        ['iverjohn-3mg', 'iverjohn-6mg', 'covimectin-tablet-12mg', 'ivecop-standard-tablet', 'ozempic-025'].includes(product.id)
-    );
+    const newArrivalIds = ['120-day-protocol', 'iverjohn-3mg', 'iverjohn-6mg', 'covimectin-tablet-12mg', 'ivecop-standard-tablet', 'ozempic-025'];
+    const newArrivals = newArrivalIds
+        .map((id) => MOCK_PRODUCTS.find((product) => product.id === id))
+        .filter((product): product is typeof MOCK_PRODUCTS[number] => Boolean(product));
 
     return (
         <div className="flex flex-col bg-white fade-in">

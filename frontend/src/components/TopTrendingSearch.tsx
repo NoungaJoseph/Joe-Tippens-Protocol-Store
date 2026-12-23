@@ -15,6 +15,7 @@ import edImage from '../assets/trendind searchs/ERECTILE disfunction.png';
 import cardiacImage from '../assets/trendind searchs/CARDIAC CARE.png';
 import colonImage from '../assets/trendind searchs/COLON CARE.png';
 import antiCancerImage from '../assets/trendind searchs/ANTI CANCER.png';
+import antiViralImage from '../assets/trendind searchs/ANTI VIRAL.png';
 
 interface CategoryCard {
   id: string;
@@ -112,11 +113,25 @@ const TopTrendingSearch: React.FC = () => {
       href: '/all-pills?category=Colon%20Care',
     },
     {
+      id: 'cancer',
+      title: 'CANCER',
+      subtitle: 'Protocol & Care',
+      illustration: antiCancerImage,
+      href: '/all-pills?category=Cancer',
+    },
+    {
       id: 'anticancer',
       title: 'ANTI CANCER',
       subtitle: 'Medication',
       illustration: antiCancerImage,
       href: '/all-pills?category=Anti%20Cancer',
+    },
+    {
+      id: 'antiviral',
+      title: 'ANTI VIRAL',
+      subtitle: 'Medication',
+      illustration: antiViralImage,
+      href: '/all-pills?category=Anti%20Viral',
     },
   ];
   const visibleCategories = useMemo(
