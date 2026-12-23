@@ -143,10 +143,8 @@ const TopTrendingSearch: React.FC = () => {
       `}</style>
 
       {/* Section Title */}
-      <div className="mx-auto mb-6 max-w-7xl">
-        <h2 className="font-serif text-3xl font-bold text-[#123c36] sm:text-4xl">
-          Browse by Category
-        </h2>
+      <div className="category-heading mx-auto mb-8 max-w-7xl">
+        <div><span className="premium-kicker">A GOOD PLACE TO START</span><h2>Top healthcare picks <span aria-hidden="true">✦</span></h2><p>Browse trusted categories and find your way around the catalog.</p></div>
       </div>
 
       {/* Categories Grid */}
@@ -156,16 +154,17 @@ const TopTrendingSearch: React.FC = () => {
             return (
               <Link key={category.id} to={category.href} className="block no-underline">
                 <div
-                  className="relative flex min-h-28 items-start overflow-hidden rounded-xl border border-[#dce8df] bg-[#f5f8f4] p-4 transition-colors hover:border-[#72978a] hover:bg-[#eaf3ec] sm:min-h-32 sm:p-5"
+                  className="category-card relative flex min-h-28 items-start overflow-hidden rounded-xl border border-[#dce8df] bg-[#f5f8f4] p-4 transition-colors hover:border-[#72978a] hover:bg-[#eaf3ec] sm:min-h-32 sm:p-5"
                 >
                   {/* Content */}
                   <div className="relative z-10">
-                    <h3 className="max-w-[11ch] text-sm font-bold leading-snug text-[#123c36] sm:text-base">
+                    <h3 className="max-w-[11ch] text-sm font-extrabold leading-snug text-[#123c36] sm:text-base">
                       {category.title}
                     </h3>
                     <p className="mt-1 text-xs text-slate-600 sm:text-sm">
                       {category.subtitle}
                     </p>
+                    <span className="category-card-link">View category <span aria-hidden="true">→</span></span>
                   </div>
 
                   <img

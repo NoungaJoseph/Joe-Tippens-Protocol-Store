@@ -78,9 +78,8 @@ const Home: React.FC = () => {
         <div className="flex flex-col bg-white fade-in">
             <HeroBanner />
             <StoreTicker />
-            <TopTrendingSearch />
-
             <ProductShelf title="New Arrivals" products={newArrivals} />
+            <div id="home-content"><TopTrendingSearch /></div>
             <section className="bg-[#f6f5ef]">
                 <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-16">
                     <img src={packagingPhoto} alt="Product boxes and bottles with the brand, strength, and quantity printed on their labels" loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-white object-contain" />

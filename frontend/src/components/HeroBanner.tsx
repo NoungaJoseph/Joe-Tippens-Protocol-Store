@@ -1,29 +1,59 @@
-import { ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, ShieldCheck, Truck } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import photo from '../assets/images/about-bg.jpg';
+import heroImage from '../assets/images/hero-winter-pharmacy.png';
+
+const heroHeadlines = [
+  ['Healthcare essentials,', 'made easier to find.'],
+  ['A clearer way to', 'browse your options.'],
+  ['Find what you need,', 'all in one place.'],
+  ['Explore care with', 'confidence and clarity.'],
+];
 
 export default function HeroBanner() {
+  const [headlineIndex, setHeadlineIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => setHeadlineIndex((current) => (current + 1) % heroHeadlines.length), 5200);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
-    <section className="w-full bg-[#123c36]">
-      <div className="grid lg:grid-cols-2">
-        <div className="w-full max-w-[40rem] self-center justify-self-end px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
-          <h1 className="max-w-xl font-serif text-4xl font-bold leading-[1.12] text-white sm:text-5xl xl:text-6xl">
-            Explore the Pure Protocol catalog
-          </h1>
-          <p className="mt-5 max-w-md text-base leading-7 text-[#deebe6] sm:text-lg">
-            Browse products by category, check product details, or contact support for help with an order.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-5">
-            <Link to="/all-pills" className="inline-flex items-center gap-2 rounded-lg bg-[#f3dfb6] px-5 py-3 font-semibold text-[#123c36] hover:bg-[#fff0d1]">
-              Browse products <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-            <Link to="/contact" className="font-semibold text-white underline underline-offset-4">Contact support</Link>
-          </div>
+    <section className="home-hero" aria-labelledby="home-hero-title">
+      <img
+        src={heroImage}
+        alt=""
+        width="1920"
+        height="832"
+        fetchPriority="high"
+        className="home-hero-image"
+      />
+      <div className="home-hero-shade" aria-hidden="true" />
+      <div className="home-hero-content">
+        <p className="home-hero-kicker"><span /> Thoughtful care starts here</p>
+        <h1 id="home-hero-title" className="home-hero-title" aria-label={`${heroHeadlines[headlineIndex][0]} ${heroHeadlines[headlineIndex][1]}`}>
+          {heroHeadlines[headlineIndex].map((phrase, index) => (
+            <span key={`${headlineIndex}-${phrase}`} className={`home-hero-line home-hero-line-${index + 1} home-hero-line-cycle`}>
+              {index === 1 ? <em>{phrase}</em> : phrase}
+            </span>
+          ))}
+        </h1>
+        <p className="home-hero-copy">
+          Explore trusted healthcare products and helpful information, all in one place.
+        </p>
+        <div className="home-hero-actions">
+          <Link to="/all-pills" className="home-hero-primary">Explore the catalog <ArrowRight size={19} aria-hidden="true" /></Link>
+          <Link to="/contact" className="home-hero-secondary">Talk to our team</Link>
         </div>
-        <div className="relative aspect-[16/9] lg:aspect-auto lg:min-h-[27rem]">
-          <img src={photo} alt="" width="2000" height="1321" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="home-hero-promises" aria-label="Store information">
+          <span><ShieldCheck size={17} aria-hidden="true" /> Product details to review</span>
+          <i aria-hidden="true" />
+          <span><Truck size={17} aria-hidden="true" /> Order and delivery support</span>
         </div>
       </div>
+      <div className="home-hero-stamp" aria-hidden="true"><span>PURE</span><strong>PROTOCOL</strong><small>CARE &amp; WELLNESS</small></div>
+      <a className="home-hero-scroll" href="#home-content"><span /> Scroll to explore</a>
     </section>
   );
 }
