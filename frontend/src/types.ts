@@ -25,6 +25,7 @@ export interface Product {
       text: string;
       price?: number; // Override price
       modifier?: number; // Add to base price
+      image?: string;
     }[];
   }[];
 }

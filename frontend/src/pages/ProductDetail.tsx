@@ -132,6 +132,7 @@ const ProductDetail: React.FC = () => {
     const [selectedImage, setSelectedImage] = useState('');
 
     const [showNotification, setShowNotification] = useState(false);
+    const [activeTab, setActiveTab] = useState<'description' | 'additional' | 'reviews'>('description');
     const [userRating, setUserRating] = useState(0);
     const [hoverRating, setHoverRating] = useState(0);
 
@@ -203,6 +204,7 @@ const ProductDetail: React.FC = () => {
     const handleOptionChange = (label: string, choiceJson: string) => {
         const choice = JSON.parse(choiceJson);
         setSelectedOptions(prev => ({ ...prev, [label]: choice }));
+        if (choice.image) setSelectedImage(choice.image);
     };
 
     const handleIncrement = () => setQuantity((prev) => prev + 1);

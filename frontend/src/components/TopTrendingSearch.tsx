@@ -54,7 +54,7 @@ const TopTrendingSearch: React.FC = () => {
       title: 'RESPIRATORY',
       subtitle: 'Care',
       illustration: respiratoryImage,
-      href: '/all-pills?search=respiratory',
+      href: '/all-pills?category=Respiratory',
     },
     {
       id: 'bladder',

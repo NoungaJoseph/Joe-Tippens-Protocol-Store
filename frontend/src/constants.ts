@@ -60,6 +60,12 @@ import trastuzumab from './assets/images/trastuzumab.jpeg';
 import usaTrio from './assets/images/usa-medical-trio.webp';
 import vitBComplex from './assets/images/usa-medical-b-complex.jpg';
 import vitB17Cup from './assets/images/vitamin-b17-cup.jpg';
+import abPhyllineImg from './assets/products/ab-phylline-acebrophylline.avif';
+import alaspanImage from './assets/products/alaspan-loratadine-10mg.jpg';
+import allegra180Image from './assets/products/allegra-180mg-fexofenadine.jpg';
+import allegra120Image from './assets/products/allegra-180mg-gallery-2.jpg';
+import allegra30Image from './assets/products/allegra-180mg-gallery-3.jpg';
+import allegraNasalImage from './assets/products/allegra-nasal-duo-spray.png';
 
 // Blog Images (Local)
 import blogJoe from './assets/images/blog/blog-joe.png';
@@ -137,6 +143,71 @@ export const MOCK_PRODUCTS: Product[] = [
     rating: 5.0,
     reviews: 12,
     reviewsData: generateReviews("120-day-protocol", 12)
+  },
+  {
+    id: "ab-phylline-acebrophylline",
+    name: "AB PHYLLINE (ACEBROPHYLLINE)",
+    brand: "Pure Protocol",
+    price: 100.00,
+    prescription: false,
+    image: abPhyllineImg,
+    images: [abPhyllineImg],
+    description: "AB Phylline is an effective bronchodilator used to treat asthma and other respiratory conditions. It contains Acebrophylline, a potent bronchodilator that helps open airways and reduce inflammation. AB Phylline also helps reduce coughing, chest tightness, and wheezing. This medication is easy to take and comes in an affordable, convenient form. Buy AB Phylline now from our online store for fast delivery in the USA.",
+    category: 'Respiratory',
+    categories: ['Respiratory', 'Asthma'],
+    rating: 5.0,
+    reviews: 0,
+    reviewsData: []
+  },
+  {
+    id: "alaspan-loratadine-10mg",
+    name: "Alaspan 10 mg (Loratadine)",
+    brand: "Alaspan",
+    price: 35.00,
+    prescription: true,
+    image: alaspanImage,
+    images: [alaspanImage],
+    description: "Alaspan contains loratadine 10 mg, an antihistamine used to relieve symptoms of allergic rhinitis and hives. The package shown contains 2 × 5 × 10 tablets. Use only as directed by the product label or a qualified healthcare professional. Check the packaging and local prescription requirements before use.",
+    category: 'Respiratory',
+    categories: ['Respiratory'],
+    rating: 5.0,
+    reviews: 0,
+    reviewsData: []
+  },
+  {
+    id: "allegra-180mg-fexofenadine",
+    name: "Allegra (Fexofenadine)",
+    brand: "Allegra",
+    price: 42.00,
+    prescription: true,
+    image: allegra180Image,
+    images: [allegra180Image, allegra120Image, allegra30Image],
+    description: "Allegra contains fexofenadine hydrochloride, an antihistamine used to relieve symptoms associated with allergies. The product gallery shows 30 mg, 120 mg, and 180 mg tablet pack options, each pictured as a 10-tablet pack. Select the strength shown on the packaging and follow the product label or advice from a qualified healthcare professional. Check local prescription requirements.",
+    options: [{ label: 'Strength', choices: [
+      { text: '180 mg', image: allegra180Image },
+      { text: '120 mg', image: allegra120Image },
+      { text: '30 mg', image: allegra30Image },
+    ] }],
+    category: 'Respiratory',
+    categories: ['Respiratory', 'Allergy'],
+    rating: 5.0,
+    reviews: 0,
+    reviewsData: []
+  },
+  {
+    id: "allegra-nasal-duo-spray",
+    name: "Allegra Nasal Duo Spray (Fluticasone / Azelastine)",
+    brand: "Allegra",
+    price: 32.00,
+    prescription: true,
+    image: allegraNasalImage,
+    images: [allegraNasalImage],
+    description: "Allegra Nasal Duo is a combination nasal spray containing fluticasone and azelastine. The supplied image shows a 7 g bottle labeled for 70 metered doses. Use according to the product instructions and a healthcare professional’s guidance. Check local prescription requirements.",
+    category: 'Respiratory',
+    categories: ['Respiratory', 'Allergy'],
+    rating: 5.0,
+    reviews: 0,
+    reviewsData: []
   },
   {
     id: "vit-b50",
