@@ -204,6 +204,7 @@ const ProductDetail: React.FC = () => {
     const handleOptionChange = (label: string, choiceJson: string) => {
         const choice = JSON.parse(choiceJson);
         setSelectedOptions(prev => ({ ...prev, [label]: choice }));
+        if (choice.image) setSelectedImage(choice.image);
     };
 
     const handleIncrement = () => setQuantity((prev) => prev + 1);

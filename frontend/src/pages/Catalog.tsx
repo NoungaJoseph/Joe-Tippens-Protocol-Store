@@ -161,6 +161,7 @@ const Catalog: React.FC = () => {
 
   const allCategoryCards = [
     { title: 'ANTI FUNGAL', subtitle: 'Medication', href: '/all-pills?search=anti fungal', image: findTrendingImage('ANTI FUNGAL.png') },
+    { title: 'RESPIRATORY', subtitle: 'Care', href: '/all-pills?category=Respiratory', image: findTrendingImage('RESPIRATORY.png') },
     { title: 'ALLERGY', subtitle: 'Medication', href: '/all-pills?search=allergy', image: findTrendingImage('ALLERGY.png') },
     { title: 'ACNE', subtitle: 'Care', href: '/all-pills?search=acne', image: findTrendingImage('ACNE Care.png') },
     { title: 'ALZHEIMER', subtitle: 'Medication', href: '/all-pills?search=alzheimer', image: findTrendingImage('ALZHEIMER.png') },
@@ -202,7 +203,6 @@ const Catalog: React.FC = () => {
     { title: 'ORTHO', subtitle: 'Care', href: '/all-pills?search=ortho', image: findTrendingImage('ORTHO Care.png') },
     { title: 'OEDEMA', subtitle: 'Care', href: '/all-pills?search=oedema', image: findTrendingImage('OEDEMA Care.png') },
     { title: 'PAIN & ANALGESIC', subtitle: 'Medication', href: '/all-pills?search=pain', image: findTrendingImage('PAIN & ANALGESIC Medication.png') },
-    { title: 'RESPIRATORY', subtitle: 'Care', href: '/all-pills?search=respiratory', image: findTrendingImage('RESPIRATORY.png') },
     { title: 'SKIN', subtitle: 'Care', href: '/all-pills?search=skin care', image: findTrendingImage('SKIN Care.png') },
     { title: 'SLEEPING', subtitle: 'Disorder', href: '/all-pills?search=sleep', image: findTrendingImage('SLEEPING Disorder.png') },
     { title: 'THYROID CARE', subtitle: 'Medication', href: '/all-pills?search=thyroid', image: findTrendingImage('THYROID CARE Medication.png') },

@@ -25,9 +25,9 @@ const CATEGORY_IMAGES: Record<string, string> = {
 };
 
 export const CATALOG_CATEGORIES = [
-  'Cancer', 'Anti Cancer', 'Anti Viral', 'Anti Fungal', 'Anti-Parasites', 'Cardiac Care', 'CBD', 'Colon Care',
+  'Cancer', 'Anti Cancer', 'Anti Viral', 'Anti Fungal', 'Anti-Parasites', 'Asthma', 'Cardiac Care', 'CBD', 'Colon Care',
   'Erectile Dysfunction', 'HIV-AIDS', 'Injections', 'Ivermectin', 'Oncology',
-  'Protocols', 'Semaglutide', 'Supplements',
+  'Protocols', 'Respiratory', 'Semaglutide', 'Supplements',
 ].map((label) => ({ label, image: CATEGORY_IMAGES[label], path: `/all-pills?category=${encodeURIComponent(label)}` }));
 import acneCareImage from '../assets/trendind searchs/ACNE Care.png';
 import diabeticCareImage from '../assets/trendind searchs/DAIBETIC.png';
