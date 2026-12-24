@@ -132,6 +132,7 @@ const ProductDetail: React.FC = () => {
     const [selectedImage, setSelectedImage] = useState('');
 
     const [showNotification, setShowNotification] = useState(false);
+    const [activeTab, setActiveTab] = useState<'description' | 'additional' | 'reviews'>('description');
     const [userRating, setUserRating] = useState(0);
     const [hoverRating, setHoverRating] = useState(0);
 
