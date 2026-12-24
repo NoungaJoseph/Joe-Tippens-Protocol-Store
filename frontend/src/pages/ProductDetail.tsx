@@ -133,6 +133,7 @@ const ProductDetail: React.FC = () => {
 
     const [showNotification, setShowNotification] = useState(false);
     const [activeTab, setActiveTab] = useState<'description' | 'additional' | 'reviews'>('description');
+    const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
     const [userRating, setUserRating] = useState(0);
     const [hoverRating, setHoverRating] = useState(0);
 
@@ -307,9 +308,9 @@ const ProductDetail: React.FC = () => {
 
                 {/* Main Product Section */}
                 <div className="mb-12 border-b border-gray-200 pb-12">
-                    <div className="flex flex-col gap-12 lg:flex-row">
+                    <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
                         {/* Image Column */}
-                        <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden bg-white p-4 lg:p-8">
+                        <div className="relative flex w-full min-w-0 flex-col items-center justify-center overflow-hidden bg-white p-4 lg:p-8">
                             {/* Main Image with Hover Zoom and 3D Rotation */}
                             <div
                                 className="w-full max-w-md aspect-square mb-8 bg-white flex items-center justify-center overflow-hidden group perspective-1000"
@@ -374,7 +375,7 @@ const ProductDetail: React.FC = () => {
                         </div>
 
                         {/* Details Column */}
-                        <div className="flex-1 py-2 lg:py-8">
+                        <div className="w-full min-w-0 py-2 lg:py-8">
                             <div className="flex items-center gap-2 mb-4">
                                 <span className="text-sm font-bold text-green-700 uppercase tracking-wider bg-green-50 px-2 py-1 rounded">
                                     {product.category}
@@ -542,6 +543,30 @@ const ProductDetail: React.FC = () => {
                             <div className="prose prose-gray max-w-none text-gray-600 whitespace-pre-wrap">
                                 <h3 className="text-xl font-bold text-gray-900 mb-4">Product Description</h3>
                                 <p>{product.description}</p>
+                                {product.faqs && product.faqs.length > 0 && (
+                                    <section className="mt-10 not-prose" aria-labelledby="product-faq-heading">
+                                        <h3 id="product-faq-heading" className="mb-4 text-xl font-bold text-gray-900">Frequently Asked Questions</h3>
+                                        <div className="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white">
+                                            {product.faqs.map((faq, index) => {
+                                                const isOpen = openFaqIndex === index;
+                                                return (
+                                                    <div key={faq.question}>
+                                                        <button
+                                                            type="button"
+                                                            aria-expanded={isOpen}
+                                                            onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                                                            className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-gray-800 hover:bg-gray-50"
+                                                        >
+                                                            <span>{faq.question}</span>
+                                                            {isOpen ? <ChevronUp className="shrink-0 text-green-700" size={20} /> : <ChevronDown className="shrink-0 text-gray-500" size={20} />}
+                                                        </button>
+                                                        {isOpen && <p className="px-5 pb-4 text-sm leading-6 text-gray-600">{faq.answer}</p>}
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </section>
+                                )}
                             </div>
                         )}
 

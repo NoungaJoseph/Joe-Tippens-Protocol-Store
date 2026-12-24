@@ -91,11 +91,16 @@ export const IVERMECTIN_COLLECTION_PRODUCTS: Product[] = [
       whyConsider('Iverjohn 6mg'),
       '',
       'Side Effects',
-      sideEffects('Iverjohn 6mg'),
-      '',
-      'FAQs',
-      faqs('Iverjohn 6mg')
+      sideEffects('Iverjohn 6mg')
     ].join('\n\n'),
+    faqs: [
+      { question: 'How can I buy Iverjohn 6 mg online?', answer: 'Use only with a valid prescription and trusted pharmacy sources.' },
+      { question: 'Is ivermectin safe?', answer: 'Ivermectin should be used at the prescribed dose under medical supervision.' },
+      { question: 'How effective is it?', answer: 'It is used for selected parasitic infections when diagnosis and dosing are appropriate.' },
+      { question: 'What if I miss a dose?', answer: 'Follow the instructions from your prescriber or the product label. Do not take a double dose unless a healthcare professional tells you to.' },
+      { question: 'Can it treat COVID-19?', answer: 'Ivermectin is not an established standard treatment for COVID-19.' },
+      { question: 'How long does it take to work?', answer: 'The time can vary depending on the infection and individual circumstances. Ask your healthcare professional what to expect.' }
+    ],
     category: 'Ivermectin',
     rating: 4.9,
     reviews: 38,

@@ -13,6 +13,7 @@ export interface Product {
   rating: number;
   reviews: number;
   reviewsData?: Review[];
+  faqs?: { question: string; answer: string }[];
   prescription: boolean;
   highlights?: string[];
   additionalInfo?: {
