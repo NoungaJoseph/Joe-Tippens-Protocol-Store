@@ -14,6 +14,7 @@ export interface Product {
   reviews: number;
   reviewsData?: Review[];
   faqs?: { question: string; answer: string }[];
+  detailSections?: { title: string; content: string }[];
   prescription: boolean;
   highlights?: string[];
   additionalInfo?: {

@@ -134,6 +134,7 @@ const ProductDetail: React.FC = () => {
     const [showNotification, setShowNotification] = useState(false);
     const [activeTab, setActiveTab] = useState<'description' | 'additional' | 'reviews'>('description');
     const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+    const [openDetailSectionIndex, setOpenDetailSectionIndex] = useState<number | null>(null);
     const [userRating, setUserRating] = useState(0);
     const [hoverRating, setHoverRating] = useState(0);
 
@@ -543,6 +544,27 @@ const ProductDetail: React.FC = () => {
                             <div className="prose prose-gray max-w-none text-gray-600 whitespace-pre-wrap">
                                 <h3 className="text-xl font-bold text-gray-900 mb-4">Product Description</h3>
                                 <p>{product.description}</p>
+                                {product.detailSections && product.detailSections.length > 0 && (
+                                    <div className="mt-6 not-prose divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white">
+                                        {product.detailSections.map((section, index) => {
+                                            const isOpen = openDetailSectionIndex === index;
+                                            return (
+                                                <div key={section.title}>
+                                                    <button
+                                                        type="button"
+                                                        aria-expanded={isOpen}
+                                                        onClick={() => setOpenDetailSectionIndex(isOpen ? null : index)}
+                                                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-gray-800 hover:bg-gray-50"
+                                                    >
+                                                        <span>{section.title}</span>
+                                                        {isOpen ? <ChevronUp className="shrink-0 text-green-700" size={20} /> : <ChevronDown className="shrink-0 text-gray-500" size={20} />}
+                                                    </button>
+                                                    {isOpen && <p className="whitespace-pre-line px-5 pb-4 text-sm leading-6 text-gray-600">{section.content}</p>}
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                )}
                                 {product.faqs && product.faqs.length > 0 && (
                                     <section className="mt-10 not-prose" aria-labelledby="product-faq-heading">
                                         <h3 id="product-faq-heading" className="mb-4 text-xl font-bold text-gray-900">Frequently Asked Questions</h3>

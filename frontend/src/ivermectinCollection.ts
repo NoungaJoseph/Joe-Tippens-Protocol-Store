@@ -83,16 +83,11 @@ export const IVERMECTIN_COLLECTION_PRODUCTS: Product[] = [
     images: [
       'https://static.wixstatic.com/media/07e3c6_6a38b685f51d45e08972edfe08bb778e~mv2.jpg/v1/fill/w_498,h_498,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/07e3c6_6a38b685f51d45e08972edfe08bb778e~mv2.jpg'
     ],
-    description: [
-      'Iverjohn 6 mg is a higher-strength ivermectin tablet used for selected parasitic infections.',
-      'Use only with healthcare guidance and prescribed dosing.',
-      '',
-      'Why Consider it Iverjohn 6mg?',
-      whyConsider('Iverjohn 6mg'),
-      '',
-      'Side Effects',
-      sideEffects('Iverjohn 6mg')
-    ].join('\n\n'),
+    description: 'Iverjohn 6 mg is a higher-strength ivermectin tablet used for selected parasitic infections. Use only with healthcare guidance and prescribed dosing.',
+    detailSections: [
+      { title: 'Why Consider Iverjohn 6 mg?', content: whyConsider('Iverjohn 6mg') },
+      { title: 'Side Effects', content: sideEffects('Iverjohn 6mg') }
+    ],
     faqs: [
       { question: 'How can I buy Iverjohn 6 mg online?', answer: 'Use only with a valid prescription and trusted pharmacy sources.' },
       { question: 'Is ivermectin safe?', answer: 'Ivermectin should be used at the prescribed dose under medical supervision.' },
