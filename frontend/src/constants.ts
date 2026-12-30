@@ -116,7 +116,7 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: "120-day-protocol",
-    name: "120 Days Protocol",
+    name: "120 Days Cancer Protocol",
     brand: "In Stock",
     price: 750.00,
     prescription: false,
